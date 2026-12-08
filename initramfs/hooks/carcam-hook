@@ -1,0 +1,31 @@
+#!/bin/sh
+# initramfs/hooks/carcam-hook — Copies required tools into initramfs for
+# automatic SSD provisioning + Read-Only Root + RAM overlayfs boot.
+#
+# Target: Raspberry Pi OS Lite (Bookworm / Trixie) on Raspberry Pi 3B.
+
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+
+case "$1" in
+    prereqs) prereqs; exit 0 ;;
+esac
+
+. /usr/share/initramfs-tools/hook-functions
+
+# Filesystem & partitioning tools for SSD auto-provisioning
+copy_exec /sbin/blkid /sbin
+copy_exec /sbin/sfdisk /sbin
+copy_exec /sbin/mkfs.ext4 /sbin
+copy_exec /sbin/e2fsck /sbin
+copy_exec /bin/cp /bin
+copy_exec /bin/mount /bin
+copy_exec /bin/umount /bin
+copy_exec /bin/sync /bin
+
+# Kernel modules needed in early boot
+manual_add_modules overlay
+manual_add_modules ext4
+manual_add_modules usb_storage
+manual_add_modules uas
+manual_add_modules sd_mod

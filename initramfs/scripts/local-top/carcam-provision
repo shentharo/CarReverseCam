@@ -1,0 +1,117 @@
+#!/bin/sh
+# initramfs/scripts/local-top/carcam-provision
+#
+# Early-boot SSD auto-provisioner for CarReverseCam (Raspberry Pi 3B):
+#   Case 1: USB SSD present + LABEL=CARCAM_ROOT + /etc/carcam-ready -> boot from SSD
+#   Case 2: USB SSD present + (unpartitioned/blank OR LABEL=CARCAM_NEW) ->
+#           5-second countdown on HDMI console, partition & format ext4 (LABEL=CARCAM_ROOT),
+#           clone master rootfs from SD card (/dev/mmcblk0p2), write /etc/carcam-ready,
+#           and boot straight into the SSD.
+#   Case 3: No SSD present -> fall back cleanly to SD card (/dev/mmcblk0p2).
+
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+
+case "$1" in
+    prereqs) prereqs; exit 0 ;;
+esac
+
+log_tty() {
+    echo "[CARCAM] $*" > /dev/tty1 2>/dev/null || true
+    echo "[CARCAM] $*" > /dev/console 2>/dev/null || true
+}
+
+# Wait briefly for USB-SATA SSD to enumerate
+i=0
+while [ $i -lt 5 ] && [ ! -b /dev/sda ]; do
+    sleep 1
+    i=$((i + 1))
+done
+
+SD_ROOT="/dev/mmcblk0p2"
+SSD_DEV="/dev/sda"
+SSD_PART="/dev/sda1"
+
+# Case 3: No USB SSD attached -> keep default SD root
+if [ ! -b "$SSD_DEV" ]; then
+    log_tty "No USB SSD detected; booting from SD card ($SD_ROOT)."
+    exit 0
+fi
+
+mkdir -p /mnt/sd /mnt/ssd
+
+# Case 1: Check if SSD is already provisioned
+EXISTING_PART=$(blkid -L CARCAM_ROOT 2>/dev/null || true)
+if [ -n "$EXISTING_PART" ] && [ -b "$EXISTING_PART" ]; then
+    if mount -o ro "$EXISTING_PART" /mnt/ssd 2>/dev/null; then
+        if [ -f /mnt/ssd/etc/carcam-ready ]; then
+            umount /mnt/ssd
+            log_tty "Provisioned SSD found ($EXISTING_PART). Booting from SSD."
+            echo "ROOT=$EXISTING_PART" > /conf/param.conf
+            exit 0
+        fi
+        umount /mnt/ssd
+    fi
+fi
+
+# Safety guard: only auto-format if completely unpartitioned/blank OR explicitly labeled CARCAM_NEW
+IS_BLANK=0
+HAS_PARTS=$(blkid "$SSD_DEV"* 2>/dev/null || true)
+NEW_LABEL=$(blkid -L CARCAM_NEW 2>/dev/null || true)
+
+if [ -z "$HAS_PARTS" ]; then
+    IS_BLANK=1
+fi
+
+if [ "$IS_BLANK" -eq 0 ] && [ -z "$NEW_LABEL" ]; then
+    log_tty "USB drive $SSD_DEV is not blank and not labeled CARCAM_NEW; skipping auto-format."
+    log_tty "Falling back to SD card ($SD_ROOT)."
+    exit 0
+fi
+
+# Case 2: Auto-provision SSD with 5-second safety countdown
+log_tty "=================================================="
+log_tty " BLANK / CARCAM_NEW SSD DETECTED ON $SSD_DEV"
+log_tty " Auto-provisioning from SD card in 5 seconds..."
+log_tty " Unplug USB SSD now to cancel."
+log_tty "=================================================="
+
+for sec in 5 4 3 2 1; do
+    log_tty " Starting in ${sec}s..."
+    sleep 1
+    if [ ! -b "$SSD_DEV" ]; then
+        log_tty "SSD unplugged — provisioning canceled. Booting from SD card."
+        exit 0
+    fi
+done
+
+log_tty "Partitioning $SSD_DEV (single ext4 partition)..."
+printf 'label: dos\n,,L,*\n' | sfdisk --force "$SSD_DEV" >/dev/null 2>&1 || {
+    log_tty "ERROR: sfdisk failed; falling back to SD card."
+    exit 0
+}
+sleep 2
+
+log_tty "Formatting $SSD_PART as ext4 (LABEL=CARCAM_ROOT)..."
+mkfs.ext4 -F -L CARCAM_ROOT "$SSD_PART" >/dev/null 2>&1 || {
+    log_tty "ERROR: mkfs.ext4 failed; falling back to SD card."
+    exit 0
+}
+
+log_tty "Cloning master system from $SD_ROOT to $SSD_PART (this takes ~1-2 min)..."
+mount -o ro "$SD_ROOT" /mnt/sd && mount -o rw "$SSD_PART" /mnt/ssd || {
+    umount /mnt/sd 2>/dev/null || true
+    umount /mnt/ssd 2>/dev/null || true
+    log_tty "ERROR: Mount failed during clone; falling back to SD card."
+    exit 0
+}
+
+cp -a /mnt/sd/. /mnt/ssd/
+date -u > /mnt/ssd/etc/carcam-ready
+sync
+umount /mnt/ssd
+umount /mnt/sd
+
+log_tty "SSD provisioning complete! Booting into $SSD_PART."
+echo "ROOT=$SSD_PART" > /conf/param.conf
+exit 0

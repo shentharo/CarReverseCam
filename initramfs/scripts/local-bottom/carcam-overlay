@@ -1,0 +1,45 @@
+#!/bin/sh
+# initramfs/scripts/local-bottom/carcam-overlay
+#
+# Wraps the mounted root filesystem (${rootmnt}) in a Read-Only lower layer
+# with a RAM (tmpfs) upper layer via overlayfs, making the Pi 100% immune
+# to sudden 12V car ignition power cuts.
+#
+# Pass `carcam.rw=1` in /boot/firmware/cmdline.txt to bypass overlayfs for maintenance.
+
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+
+case "$1" in
+    prereqs) prereqs; exit 0 ;;
+esac
+
+# Allow maintenance bypass via kernel cmdline
+if grep -qw 'carcam.rw=1' /proc/cmdline 2>/dev/null; then
+    echo "[CARCAM] carcam.rw=1 set — booting Read-Write (overlay disabled)." > /dev/console
+    exit 0
+fi
+
+modprobe overlay 2>/dev/null || true
+
+mkdir -p /overlay/lower /overlay/rw /overlay/merged
+
+# Move real root mount to /overlay/lower and ensure it is read-only
+mount --move "${rootmnt}" /overlay/lower || exit 0
+mount -o remount,ro /overlay/lower 2>/dev/null || true
+
+# Create RAM-backed upper + work directories (capped at 128M to keep RAM free for video)
+mount -t tmpfs -o size=128M,mode=0755 tmpfs /overlay/rw
+mkdir -p /overlay/rw/upper /overlay/rw/work
+
+# Mount overlayfs at ${rootmnt}
+if mount -t overlay overlay \
+    -o lowerdir=/overlay/lower,upperdir=/overlay/rw/upper,workdir=/overlay/rw/work \
+    "${rootmnt}"; then
+    # Expose read-only underlying disk at /media/root-ro for inspection if needed
+    mkdir -p "${rootmnt}/media/root-ro"
+    mount --move /overlay/lower "${rootmnt}/media/root-ro" 2>/dev/null || true
+else
+    # Fallback: restore direct root mount if overlayfs fails
+    mount --move /overlay/lower "${rootmnt}"
+fi

@@ -1,0 +1,18 @@
+[Unit]
+Description=Car Reverse Camera (Direct Framebuffer)
+DefaultDependencies=no
+After=local-fs.target systemd-udev-settle.service
+Before=getty@tty1.service
+
+[Service]
+Type=simple
+ExecStartPre=-/bin/sh -c 'setterm -blank 0 -cursor off > /dev/tty1 2>/dev/null || true'
+ExecStart=/usr/local/bin/carcam --fb /dev/fb0 --device /dev/video0
+Restart=always
+RestartSec=1
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
