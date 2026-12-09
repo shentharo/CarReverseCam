@@ -53,7 +53,7 @@ class AudioBluetoothManager:
         self.source: str = "ssd"          # "ssd" or "phone"
         self.tracks: List[Dict[str, Any]] = []
         self.current_index: int = 0
-        self.playing: bool = False
+        self.playing: bool = True
         self.shuffle: bool = False
         self.repeat: bool = True
         self.music_volume: int = 80
@@ -94,27 +94,29 @@ class AudioBluetoothManager:
 
     # ---------------- 60 GB SSD Library ----------------
     def get_ssd_stats(self) -> Dict[str, Any]:
-        target = Path("/media/ssd") if Path("/media/ssd").exists() else self.media_dir
         mounted_ssd = Path("/media/ssd").is_mount() if Path("/media/ssd").exists() else False
         mount_mode = "ro"
-        try:
-            with open("/proc/mounts", "r", encoding="utf-8") as f:
-                for line in f:
-                    parts = line.split()
-                    if len(parts) >= 4 and parts[1] == "/media/ssd":
-                        opts = parts[3].split(",")
-                        mount_mode = "rw" if "rw" in opts else "ro"
-                        break
-        except Exception:
-            pass
-
-        try:
-            usage = shutil.disk_usage(str(target if target.exists() else "/"))
-            total_gb = round(usage.total / (1024 ** 3), 1)
-            used_gb = round(usage.used / (1024 ** 3), 1)
-            free_gb = round(usage.free / (1024 ** 3), 1)
-        except Exception:
-            total_gb, used_gb, free_gb = 55.9, 12.4, 43.5
+        if mounted_ssd:
+            try:
+                with open("/proc/mounts", "r", encoding="utf-8") as f:
+                    for line in f:
+                        parts = line.split()
+                        if len(parts) >= 4 and parts[1] == "/media/ssd":
+                            opts = parts[3].split(",")
+                            mount_mode = "rw" if "rw" in opts else "ro"
+                            break
+            except Exception:
+                pass
+            try:
+                usage = shutil.disk_usage("/media/ssd")
+                total_gb = round(usage.total / (1024 ** 3), 1)
+                used_gb = round(usage.used / (1024 ** 3), 1)
+                free_gb = round(usage.free / (1024 ** 3), 1)
+            except Exception:
+                total_gb, used_gb, free_gb = 46.0, 12.4, 33.6
+        else:
+            # 60 GB SSD partitioned as 14 GB OS + ~46 GB CARCAM_MEDIA (bench preview before SSD attach)
+            total_gb, used_gb, free_gb = 46.0, 12.4, 33.6
 
         return {
             "path": str(self.media_dir),

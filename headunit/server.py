@@ -47,6 +47,19 @@ class SystemController:
         self.reverse_active: bool = False
         self.aa_running: bool = False
         self.night_mode: bool = True
+        self.settings: Dict[str, Any] = {
+            "theme": "cyan",
+            "scanlines": True,
+            "brightness": 90,
+            "aa_resolution": "720p",
+            "aa_dpi": 140,
+            "aa_mic": "phone",
+            "aa_lhd": True,
+            "aa_audio_fade": 25,
+            "reverse_gpio": int(os.environ.get("VITO_REVERSE_GPIO", "17") or "17"),
+            "obd_mode": "auto",
+            "night_vision": False,
+        }
         self.lock = threading.RLock()
 
         # Optional GPIO reverse-gear polling thread (e.g. VITO_REVERSE_GPIO=17)
@@ -141,6 +154,13 @@ class SystemController:
             subprocess.run(["mount", "-o", mode, "/media/ssd"], capture_output=True)
         return self.get_full_state()
 
+    def update_settings(self, patch: Dict[str, Any]) -> Dict[str, Any]:
+        with self.lock:
+            for k, v in patch.items():
+                if k in self.settings:
+                    self.settings[k] = v
+        return self.get_full_state()
+
     def get_full_state(self) -> Dict[str, Any]:
         with self.lock:
             aa_live = self.aa_running and (self._aa_proc is None or self._aa_proc.poll() is None)
@@ -154,6 +174,7 @@ class SystemController:
                     "config_path": str(FASTCARPLAY_CFG),
                 },
                 "night_mode": self.night_mode,
+                "settings": dict(self.settings),
                 "audio": self.audio.get_state(),
                 "obd": self.obd.get_state(),
             }
@@ -238,6 +259,8 @@ def make_handler(ctrl: SystemController):
                 ctrl.obd.clear_dtcs()
             elif path == "/api/ssd/mode":
                 ctrl.remount_ssd_media(bool(body.get("rw", False)))
+            elif path == "/api/settings":
+                ctrl.update_settings(body)
             else:
                 self._send_json({"error": "unknown endpoint"}, status=404)
                 return
