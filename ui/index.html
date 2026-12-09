@@ -3,79 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VITO.OS // W447 CYBERPUNK HEAD UNIT</title>
+  <title>VITO.OS // W447 SPACE FIGHTER COCKPIT</title>
   <style>
-    /* =====================================================================
-       VITO.OS // 2016 MERCEDES VITO W447 NEO-CYBERPUNK AUTOMOTIVE HUD
-       100% Offline Self-Contained CSS (Zero CDN / Zero Internet Needed)
-       ===================================================================== */
+    /* =========================================================================
+       VITO.OS // MARK-IV SPACE FIGHTER COCKPIT & CYBERPUNK HOLO-GPS HUD
+       2016 Mercedes-Benz Vito (W447) · Raspberry Pi 3B+ · 60GB SSD · Pixel 11
+       100% Offline Self-Contained (Zero CDN / Instant Boot in Van)
+       ========================================================================= */
     :root {
-      --bg-void: #05070d;
-      --bg-grid: rgba(0, 240, 255, 0.045);
-      --panel: rgba(11, 16, 28, 0.88);
-      --panel-elev: rgba(16, 23, 40, 0.94);
-      --panel-soft: rgba(18, 27, 46, 0.65);
-      --border: rgba(0, 240, 255, 0.22);
-      --border-strong: rgba(0, 240, 255, 0.55);
-      --text: #eef7ff;
-      --muted: #7c93b5;
-      --accent: #00f0ff;
-      --accent-glow: rgba(0, 240, 255, 0.35);
-      --accent-dim: rgba(0, 240, 255, 0.12);
-      --accent2: #ff2a85;
-      --accent2-glow: rgba(255, 42, 133, 0.35);
-      --warn: #fcee0a;
+      --bg-deep: #03060c;
+      --bg-nebula: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(0, 232, 255, 0.16), transparent 62%),
+                   radial-gradient(ellipse 55% 45% at 92% 98%, rgba(255, 36, 118, 0.12), transparent 65%),
+                   radial-gradient(ellipse 40% 40% at 8% 85%, rgba(0, 140, 255, 0.10), transparent 60%);
+      --glass: rgba(8, 15, 28, 0.78);
+      --glass-strong: rgba(11, 20, 36, 0.90);
+      --glass-inner: rgba(5, 10, 20, 0.72);
+      --line: rgba(0, 232, 255, 0.20);
+      --line-bright: rgba(0, 232, 255, 0.62);
+      --text: #f0f8ff;
+      --muted: #7692b6;
+      --accent: #00e8ff;
+      --accent-rgb: 0, 232, 255;
+      --accent2: #ff2476;
+      --accent2-rgb: 255, 36, 118;
+      --amber: #ffb800;
       --ok: #00ff9d;
       --danger: #ff2a55;
-      --font-ui: "Rajdhani", "Bahnschrift", "Inter", system-ui, -apple-system, sans-serif;
+      --font-ui: "Rajdhani", "Orbitron", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
     }
 
     html[data-accent="gold"] {
-      --accent: #fcee0a;
-      --accent-glow: rgba(252, 238, 10, 0.35);
-      --accent-dim: rgba(252, 238, 10, 0.13);
-      --border: rgba(252, 238, 10, 0.24);
-      --border-strong: rgba(252, 238, 10, 0.62);
-      --bg-grid: rgba(252, 238, 10, 0.04);
-      --accent2: #00f0ff;
+      --accent: #ffd000;
+      --accent-rgb: 255, 208, 0;
+      --accent2: #00e8ff;
+      --accent2-rgb: 0, 232, 255;
+      --line: rgba(255, 208, 0, 0.24);
+      --line-bright: rgba(255, 208, 0, 0.68);
+      --bg-nebula: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 208, 0, 0.15), transparent 62%),
+                   radial-gradient(ellipse 55% 45% at 92% 98%, rgba(0, 232, 255, 0.12), transparent 65%);
     }
     html[data-accent="crimson"] {
-      --accent: #ff2a55;
-      --accent-glow: rgba(255, 42, 85, 0.38);
-      --accent-dim: rgba(255, 42, 85, 0.14);
-      --border: rgba(255, 42, 85, 0.28);
-      --border-strong: rgba(255, 42, 85, 0.68);
-      --bg-grid: rgba(255, 42, 85, 0.045);
-      --accent2: #00f0ff;
+      --accent: #ff2e5b;
+      --accent-rgb: 255, 46, 91;
+      --accent2: #00e8ff;
+      --accent2-rgb: 0, 232, 255;
+      --line: rgba(255, 46, 91, 0.26);
+      --line-bright: rgba(255, 46, 91, 0.70);
+      --bg-nebula: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(255, 46, 91, 0.16), transparent 62%),
+                   radial-gradient(ellipse 55% 45% at 92% 98%, rgba(0, 232, 255, 0.11), transparent 65%);
     }
     html[data-accent="emerald"] {
       --accent: #00ff9d;
-      --accent-glow: rgba(0, 255, 157, 0.35);
-      --accent-dim: rgba(0, 255, 157, 0.13);
-      --border: rgba(0, 255, 157, 0.25);
-      --border-strong: rgba(0, 255, 157, 0.6);
-      --bg-grid: rgba(0, 255, 157, 0.04);
-      --accent2: #c084fc;
+      --accent-rgb: 0, 255, 157;
+      --accent2: #a855f7;
+      --accent2-rgb: 168, 85, 247;
+      --line: rgba(0, 255, 157, 0.24);
+      --line-bright: rgba(0, 255, 157, 0.65);
+      --bg-nebula: radial-gradient(ellipse 75% 55% at 50% -10%, rgba(0, 255, 157, 0.14), transparent 62%),
+                   radial-gradient(ellipse 55% 45% at 92% 98%, rgba(168, 85, 247, 0.14), transparent 65%);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
     body {
       font-family: var(--font-ui);
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 15% 0%, var(--accent-dim), transparent 60%),
-        radial-gradient(ellipse 60% 45% at 90% 100%, rgba(255, 42, 133, 0.10), transparent 65%),
-        linear-gradient(var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      background-color: var(--bg-deep);
+      background-image: var(--bg-nebula);
       color: var(--text);
       height: 100vh;
       overflow: hidden;
-      padding: 8px;
+      padding: 8px 10px;
     }
 
-    /* Subtle toggleable Cyberpunk HUD Scanlines */
+    /* Micro-hologram scanlines (subtle & toggleable) */
     body.scanlines::after {
       content: "";
       position: fixed;
@@ -84,15 +85,15 @@
       z-index: 999;
       background: repeating-linear-gradient(
         to bottom,
-        rgba(255, 255, 255, 0) 0px,
-        rgba(255, 255, 255, 0) 2px,
-        rgba(0, 0, 0, 0.13) 3px,
-        rgba(0, 0, 0, 0.13) 4px
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.11) 3px,
+        rgba(0, 0, 0, 0.11) 4px
       );
     }
 
-    .app-shell {
-      max-width: 1264px;
+    .cockpit-shell {
+      max-width: 1260px;
       height: calc(100vh - 16px);
       margin: 0 auto;
       display: flex;
@@ -100,191 +101,204 @@
       gap: 8px;
     }
 
-    /* Chamfered Cyber Panels */
-    .cyber-panel {
+    /* ---- FIGHTER CANOPY PANELS (Translucent Glass + Glowing Edge Bevels) ---- */
+    .hud-panel {
       position: relative;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      background: linear-gradient(160deg, rgba(13, 24, 44, 0.84) 0%, rgba(6, 11, 22, 0.90) 100%);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        inset 0 1px 0 rgba(var(--accent-rgb), 0.25),
+        inset 0 0 28px rgba(0, 0, 0, 0.55),
+        0 8px 28px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .hud-panel::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16px; right: 16px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.75), transparent);
+      pointer-events: none;
+    }
+    .hud-chamfer {
+      border-radius: 4px;
       clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
-      backdrop-filter: blur(12px);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(0, 0, 0, 0.35);
-    }
-    .cyber-panel::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 42px; height: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-    .cyber-panel::after {
-      content: "";
-      position: absolute;
-      bottom: 0; right: 0; width: 32px; height: 2px;
-      background: var(--accent2);
-      opacity: 0.7;
     }
 
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .label-micro {
+    .micro {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    /* Top Telemetry Strip */
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
+    /* ---- TOP CANOPY FLIGHT HEADER (With Integrated Compass Tape) ---- */
+    .canopy-header {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 6px 14px;
+      background: linear-gradient(180deg, rgba(12, 23, 42, 0.92), rgba(6, 12, 24, 0.86));
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.35), 0 4px 20px rgba(0, 0, 0, 0.5);
     }
-    .top-left, .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-clock {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding-right: 12px;
-      border-right: 1px solid var(--border);
-    }
-    .clock-time {
+    .hdr-left { display: flex; align-items: center; gap: 10px; }
+    .hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+
+    .clock-pill {
       font-family: var(--font-mono);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
-      letter-spacing: 0.04em;
-    }
-    .vehicle-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      background: var(--accent-dim);
-      border: 1px solid var(--border-strong);
-      padding: 4px 10px;
-      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55);
+      letter-spacing: 0.05em;
+      padding-right: 10px;
+      border-right: 1px solid var(--line);
     }
 
-    .status-chip {
+    /* Fighter Canopy Center Compass Housing */
+    .compass-housing {
+      position: relative;
+      width: 310px;
+      height: 36px;
+      background: rgba(3, 7, 15, 0.88);
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: inset 0 0 14px rgba(var(--accent-rgb), 0.14);
+    }
+
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 5px 10px;
-      background: rgba(8, 13, 24, 0.85);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .status-chip:hover { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-
-    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-    .dot-ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulse 1.8s infinite; }
-    .dot-accent { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    .dot-warn { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
-    .dot-danger { background: var(--danger); box-shadow: 0 0 10px var(--danger); animation: pulse 1.1s infinite; }
-
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    /* Cyber Buttons */
-    .btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(5, 11, 22, 0.85);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chip:hover { border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.3); }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot-ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulse 1.8s infinite; }
+    .dot-accent { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .dot-warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .dot-danger { background: var(--danger); box-shadow: 0 0 10px var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ---- FIGHTER TACTILE BUTTONS ---- */
+    .fbtn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      padding: 8px 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--accent-dim);
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(var(--accent-rgb), 0.48);
+      background: rgba(var(--accent-rgb), 0.11);
       color: var(--accent);
       cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
-      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      white-space: nowrap;
+      transition: all 0.12s ease;
     }
-    .btn:hover { background: rgba(0, 240, 255, 0.22); box-shadow: 0 0 14px var(--accent-glow); }
-    .btn:active { transform: scale(0.96); }
+    .fbtn:hover { background: rgba(var(--accent-rgb), 0.22); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.35); }
+    .fbtn:active { transform: scale(0.96); }
 
-    .btn-solid {
-      background: var(--accent);
-      color: #04070d;
+    .fbtn-primary {
+      background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), 0.78));
+      color: #03070e;
       border-color: var(--accent);
-      box-shadow: 0 0 16px var(--accent-glow);
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.42);
     }
-    .btn-solid:hover { background: var(--accent); filter: brightness(1.12); }
+    .fbtn-primary:hover { filter: brightness(1.12); }
 
-    .btn-danger {
-      background: rgba(255, 42, 85, 0.22);
-      border-color: var(--danger);
-      color: #ff6b8b;
+    .fbtn-voice {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent2-rgb), 0.18));
+      border-color: var(--accent);
+      color: var(--text);
     }
-    .btn-danger-solid {
-      background: var(--danger);
-      border-color: var(--danger);
+    .fbtn-voice.listening {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #03070e;
+      box-shadow: 0 0 22px rgba(var(--accent2-rgb), 0.65);
+    }
+
+    .fbtn-danger {
+      background: linear-gradient(135deg, #ff2a55, #d91442);
+      border-color: #ff4d73;
       color: #ffffff;
-      box-shadow: 0 0 18px rgba(255, 42, 85, 0.45);
+      box-shadow: 0 0 16px rgba(255, 42, 85, 0.45);
     }
-    .btn-muted {
-      background: rgba(20, 30, 50, 0.7);
-      border-color: rgba(124, 147, 181, 0.35);
+    .fbtn-ghost {
+      background: rgba(14, 24, 44, 0.65);
+      border-color: rgba(118, 146, 182, 0.30);
       color: var(--muted);
     }
-    .btn-muted:hover { color: var(--text); border-color: var(--accent); }
+    .fbtn-ghost:hover { color: var(--text); border-color: var(--accent); }
 
-    /* Nav Ducking Banner */
-    .duck-banner {
+    /* ---- VOICE AI / NAV DUCKING BANNER ---- */
+    .hud-alert {
       display: none;
+      flex-shrink: 0;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 14px;
-      flex-shrink: 0;
-      background: linear-gradient(90deg, rgba(0, 240, 255, 0.22), rgba(255, 42, 133, 0.18));
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent2-rgb), 0.18));
       border: 1px solid var(--accent);
-      box-shadow: 0 0 22px var(--accent-glow);
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.32);
     }
-    .duck-banner.show { display: flex; }
+    .hud-alert.show { display: flex; }
 
-    /* Main Workspace Grid: Left Vertical Cyber Dock + Screen Content */
-    .workspace {
+    /* ---- MAIN COCKPIT BODY: BOTTOM-ARCHED NAV OR SLEEK LEFT FLIGHT RAIL ---- */
+    .cockpit-body {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 86px 1fr;
       gap: 8px;
     }
-    .workspace > main { min-width: 0; min-height: 0; height: 100%; }
+    .cockpit-body > main { min-width: 0; min-height: 0; height: 100%; }
 
-    .dock {
+    /* Left Fighter Mode Rail */
+    .flight-rail {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 6px;
-      gap: 4px;
-      min-height: 0;
+      padding: 7px;
+      gap: 6px;
     }
-    .dock-items { display: flex; flex-direction: column; gap: 5px; }
-    .dock-btn {
+    .rail-stack { display: flex; flex-direction: column; gap: 5px; }
+    .rail-btn {
+      position: relative;
       width: 100%;
-      padding: 8px 4px;
-      background: rgba(12, 19, 34, 0.72);
+      padding: 9px 4px;
+      border-radius: 8px;
+      background: rgba(7, 14, 28, 0.65);
       border: 1px solid transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -293,110 +307,112 @@
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .dock-btn svg { width: 18px; height: 18px; }
-    .dock-btn:hover { color: var(--text); border-color: var(--border); background: var(--accent-dim); }
-    .dock-btn.active {
-      background: var(--accent-dim);
-      border-color: var(--accent);
+    .rail-btn svg { width: 18px; height: 18px; }
+    .rail-btn:hover { color: var(--text); background: rgba(var(--accent-rgb), 0.10); border-color: var(--line); }
+    .rail-btn.active {
       color: var(--accent);
-      box-shadow: inset 3px 0 0 var(--accent), 0 0 14px var(--accent-glow);
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.22), rgba(var(--accent-rgb), 0.05));
+      border-color: rgba(var(--accent-rgb), 0.58);
+      box-shadow: inset 3px 0 0 var(--accent), 0 0 14px rgba(var(--accent-rgb), 0.25);
     }
 
-    .dock-speed-box {
-      border-top: 1px solid var(--border);
+    .rail-telemetry {
+      border-top: 1px solid var(--line);
       padding-top: 8px;
       text-align: center;
     }
-    .dock-speed-val {
+    .rail-spd {
       font-family: var(--font-mono);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       line-height: 1;
       color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
+      text-shadow: 0 0 14px rgba(var(--accent-rgb), 0.55);
     }
 
-    /* Views (strictly hide inactive tabs even when combined with .stack or .grid-2) */
+    /* ---- STRICT VIEW SWITCHING (ZERO BLEED / ZERO SCROLL AT 720P) ---- */
     .view:not(.active) { display: none !important; }
     .view.active { height: 100%; min-height: 0; gap: 8px; }
-    .view.active.grid-home { display: grid !important; grid-template-columns: 1.35fr 1fr; }
+    .view.active.grid-cockpit { display: grid !important; grid-template-columns: 1.55fr 1fr; }
     .view.active.grid-2 { display: grid !important; grid-template-columns: 1fr 1fr; }
     .view.active.stack { display: flex !important; flex-direction: column; }
 
-    /* Grids */
-    .grid-home { grid-template-columns: 1.35fr 1fr; }
-    .grid-2 { grid-template-columns: 1fr 1fr; }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-6 { grid-template-columns: repeat(6, 1fr); }
     .stack { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .pad { padding: 11px 14px; }
 
-    /* Section Header */
-    .sec-head {
+    .sec-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
     }
     .sec-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--text);
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .sec-title span.tag {
+    .pill-tag {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       color: var(--accent);
-      border: 1px solid var(--border-strong);
-      padding: 2px 6px;
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      padding: 2px 7px;
+      border-radius: 4px;
     }
 
-    /* Canvas Wrappers */
-    .canvas-box {
+    /* ---- HOLOGRAPHIC CANVAS FRAME ---- */
+    .holo-viewport {
       position: relative;
-      border: 1px solid var(--border-strong);
-      background: #04070f;
+      flex: 1;
+      min-height: 0;
+      border-radius: 8px;
+      border: 1px solid rgba(var(--accent-rgb), 0.42);
+      background: #02050b;
       overflow: hidden;
-      border-radius: 3px;
+      box-shadow: inset 0 0 32px rgba(var(--accent-rgb), 0.10);
     }
-    .canvas-hud-tl, .canvas-hud-tr, .canvas-hud-bl {
+    .holo-overlay {
       position: absolute;
       font-family: var(--font-mono);
       font-size: 11px;
-      background: rgba(5, 9, 18, 0.82);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      backdrop-filter: blur(6px);
+      background: rgba(4, 10, 22, 0.78);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      border-radius: 6px;
+      padding: 7px 11px;
+      backdrop-filter: blur(8px);
     }
-    .canvas-hud-tl { top: 10px; left: 10px; }
-    .canvas-hud-tr { top: 10px; right: 10px; }
-    .canvas-hud-bl { bottom: 10px; left: 10px; right: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .holo-tl { top: 10px; left: 10px; }
+    .holo-tr { top: 10px; right: 10px; }
+    .holo-bl { bottom: 10px; left: 10px; right: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
     /* Dual Source Switch */
-    .source-switch {
+    .seg-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      padding: 5px;
-      background: rgba(5, 9, 18, 0.85);
-      border: 1px solid var(--border);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background: rgba(3, 8, 18, 0.88);
+      border: 1px solid var(--line);
     }
-    .source-tab {
-      padding: 9px 10px;
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -404,12 +420,12 @@
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
-    .source-tab.active {
-      background: var(--accent);
-      color: #05070d;
-      box-shadow: 0 0 14px var(--accent-glow);
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), 0.78));
+      color: #03070e;
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.40);
     }
 
     /* Sliders */
@@ -417,128 +433,132 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
-      background: rgba(124, 147, 181, 0.22);
-      border: 1px solid var(--border);
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(118, 146, 182, 0.24);
       outline: none;
       cursor: pointer;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px;
-      height: 18px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
+      border: 2px solid #040812;
+      box-shadow: 0 0 12px var(--accent);
       cursor: pointer;
     }
+
+    /* Setting / Device Rows */
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: rgba(5, 11, 22, 0.72);
+      border: 1px solid rgba(var(--accent-rgb), 0.14);
+    }
+    .hud-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: rgba(3, 8, 18, 0.92);
+      border: 1px solid var(--line);
+      color: var(--text);
+      outline: none;
+    }
+    .hud-input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.3); }
 
     /* Tracklist */
     .track-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      max-height: 250px;
+      gap: 5px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 3px;
     }
-    .track-item {
+    .track-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 12px;
-      background: rgba(10, 16, 30, 0.72);
-      border: 1px solid rgba(0, 240, 255, 0.12);
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: rgba(7, 14, 28, 0.72);
+      border: 1px solid rgba(var(--accent-rgb), 0.12);
       color: var(--text);
       text-align: left;
       cursor: pointer;
       transition: all 0.12s ease;
     }
-    .track-item:hover { border-color: var(--accent); background: var(--accent-dim); }
-    .track-item.active {
+    .track-btn:hover { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.10); }
+    .track-btn.active {
       border-color: var(--accent);
-      background: var(--accent-dim);
+      background: rgba(var(--accent-rgb), 0.14);
       box-shadow: inset 3px 0 0 var(--accent);
     }
 
-    /* Segmented Progress / SSD Bar */
-    .cyber-bar {
+    /* Progress / Capacity Bar */
+    .energy-bar {
       width: 100%;
-      height: 8px;
-      background: rgba(124, 147, 181, 0.16);
-      border: 1px solid var(--border);
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(118, 146, 182, 0.18);
       overflow: hidden;
     }
-    .cyber-bar-fill {
+    .energy-fill {
       height: 100%;
+      border-radius: 99px;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
-      box-shadow: 0 0 12px var(--accent-glow);
-      transition: width 0.25s ease;
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.55);
     }
 
     /* EQ Grid */
-    .eq-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    .eq-col {
-      background: rgba(6, 10, 20, 0.78);
-      border: 1px solid var(--border);
-      padding: 8px 6px;
+    .eq-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .eq-cell {
+      background: rgba(4, 9, 19, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 7px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
-    /* Sensor Stat Tile */
-    .stat-tile {
-      background: rgba(8, 13, 25, 0.86);
-      border: 1px solid var(--border);
-      padding: 12px;
+    /* Sensor Pods */
+    .pod-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .sensor-pod {
+      background: linear-gradient(160deg, rgba(11, 20, 38, 0.86), rgba(5, 10, 20, 0.92));
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 11px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      gap: 3px;
     }
-    .stat-val {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .pod-val { font-family: var(--font-mono); font-size: 22px; font-weight: 800; line-height: 1.1; }
 
-    /* Toggle Switch */
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: rgba(7, 12, 24, 0.75);
-      border: 1px solid rgba(0, 240, 255, 0.14);
-    }
-    .search-input {
-      width: 100%;
-      padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      background: rgba(5, 9, 18, 0.9);
-      border: 1px solid var(--border);
-      color: var(--text);
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-
-    /* Swatch Buttons */
-    .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    /* Swatches */
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .swatch {
-      padding: 10px 8px;
+      padding: 9px 6px;
+      border-radius: 7px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      border: 1px solid var(--border);
-      background: rgba(8, 13, 24, 0.85);
+      border: 1px solid var(--line);
+      background: rgba(5, 11, 22, 0.86);
       color: var(--text);
       cursor: pointer;
       display: flex;
@@ -546,548 +566,495 @@
       justify-content: center;
       gap: 6px;
     }
-    .swatch.active { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
-
-    /* Responsive fallback for narrow displays */
-    @media (max-width: 900px) {
-      .workspace { grid-template-columns: 1fr; }
-      .dock { flex-direction: row; overflow-x: auto; }
-      .dock-items { flex-direction: row; }
-      .dock-speed-box { display: none; }
-      .grid-home, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .grid-6 { grid-template-columns: repeat(2, 1fr); }
-    }
+    .swatch.active { border-color: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45); background: rgba(var(--accent-rgb), 0.14); }
   </style>
 </head>
 <body class="scanlines">
-  <div class="app-shell">
+  <div class="cockpit-shell">
 
-    <!-- ================= TOP CYBER TELEMETRY BAR ================= -->
-    <header class="cyber-panel top-bar">
-      <div class="top-left">
-        <div class="brand-clock">
-          <span id="clock" class="clock-time">03:08</span>
-          <div>
-            <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;">VITO.OS <span style="color:var(--accent);">// 2.4</span></div>
-            <div class="label-micro" style="font-size:10px;">W447 · PI 3B+ · RO+RAM</div>
-          </div>
+    <!-- ===================== FIGHTER CANOPY HEADER ===================== -->
+    <header class="canopy-header">
+      <div class="hdr-left">
+        <span id="clock" class="clock-pill">03:42</span>
+        <div>
+          <div style="font-size:13px;font-weight:800;letter-spacing:0.14em;">VITO-W447 <span style="color:var(--accent);">// MK-IV</span></div>
+          <div class="micro" style="font-size:9px;">PI 3B+ · 60GB SSD · RO+RAM</div>
         </div>
-        <span class="vehicle-tag">60GB SSD VAULT</span>
-        <button id="headerBtBtn" class="status-chip">
+        <button id="headerBtBtn" class="chip">
           <span id="btDot" class="dot dot-ok"></span>
-          <span id="headerBtText">MB BT: VITO A2DP</span>
+          <span id="headerBtText">MB BT: VITO</span>
         </button>
-        <span id="headerSrcChip" class="status-chip">
-          <span class="dot dot-accent"></span>
-          <span id="headerSrcText">SRC: 60GB SSD</span>
-        </span>
       </div>
 
-      <div class="top-right">
-        <button id="duckTriggerBtn" class="btn">NAV VOICE DUCK</button>
-        <button id="quickReverseBtn" class="btn btn-danger-solid">
-          <span class="dot dot-danger" style="background:#fff;box-shadow:none;"></span>
-          <span>[R] REVERSE CAM</span>
+      <!-- Scrolling Fighter-Jet Heading Compass Tape -->
+      <div class="compass-housing">
+        <canvas id="compassCanvas" style="width:100%;height:36px;display:block;"></canvas>
+      </div>
+
+      <div class="hdr-right">
+        <button id="voiceAiBtn" class="fbtn fbtn-voice">
+          <span class="dot dot-accent"></span>
+          <span>HEY VITO · AI</span>
+        </button>
+        <button id="duckBtn" class="fbtn">NAV DUCK</button>
+        <button id="quickRevBtn" class="fbtn fbtn-danger">
+          <span class="dot" style="background:#fff;"></span>
+          <span>[R] OPTICS</span>
         </button>
       </div>
     </header>
 
-    <!-- Nav Voice Ducking Live HUD Alert -->
-    <div id="duckBanner" class="duck-banner">
+    <!-- Live Voice AI / Nav Audio Ducking HUD Banner -->
+    <div id="hudAlert" class="hud-alert">
       <div style="display:flex;align-items:center;gap:12px;">
-        <span style="font-size:24px;font-weight:800;color:var(--accent);text-shadow:0 0 10px var(--accent);">↱</span>
+        <span id="alertIcon" style="font-size:20px;font-weight:800;color:var(--accent);">◎</span>
         <div>
-          <div style="font-size:14px;font-weight:800;letter-spacing:0.06em;">IN 300M — TURN RIGHT ONTO A40 WESTWAY</div>
-          <div class="mono" style="font-size:11px;color:var(--text);opacity:0.85;">PIPEWIRE AUDIO DUCKING ACTIVE // 60GB SSD MUSIC -12 dB → GOOGLE MAPS VOICE 100%</div>
+          <div id="alertTitle" style="font-size:13px;font-weight:800;letter-spacing:0.08em;">VOICE AI ACTIVE // "HEY VITO, NAVIGATE TO HEATHROW TERMINAL 5"</div>
+          <div id="alertSub" class="mono" style="font-size:10.5px;opacity:0.88;">OPENWAKEWORD + VOSK (0.3s) → PIXEL 11 GOOGLE MAPS INTENT · MUSIC DUCKED -12 dB</div>
         </div>
       </div>
-      <span class="vehicle-tag">MB BT A2DP</span>
+      <span class="pill-tag">LOCAL AI // MB BT</span>
     </div>
 
-    <!-- ================= MAIN WORKSPACE ================= -->
-    <div class="workspace">
+    <!-- ===================== MAIN COCKPIT BODY ===================== -->
+    <div class="cockpit-body">
 
-      <!-- Left Vertical Cyber Dock -->
-      <nav class="cyber-panel dock">
-        <div class="dock-items">
-          <button data-tab="home" class="dock-btn active">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <!-- Left Fighter Mode Selector Rail -->
+      <nav class="hud-panel flight-rail">
+        <div class="rail-stack">
+          <button data-tab="cockpit" class="rail-btn active">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 9l9 13 9-13-9-7z"/></svg>
             <span>Cockpit</span>
           </button>
-          <button data-tab="player" class="dock-btn">
+          <button data-tab="gps" class="rail-btn">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 19-7-4-7 4 7-19z"/></svg>
+            <span>Holo-GPS</span>
+          </button>
+          <button data-tab="sonic" class="rail-btn">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Sonic</span>
           </button>
-          <button data-tab="obd" class="dock-btn">
+          <button data-tab="obd" class="rail-btn">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 109 9h-2a7 7 0 11-7-7V3zm0 9l4-4"/></svg>
             <span>Vito OBD</span>
           </button>
-          <button data-tab="camera" class="dock-btn">
+          <button data-tab="optics" class="rail-btn">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M4 6h11a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
             <span>Optics</span>
           </button>
-          <button data-tab="aa" class="dock-btn">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 19-7-4-7 4 7-19z"/></svg>
-            <span>Uplink</span>
-          </button>
-          <button data-tab="settings" class="dock-btn">
+          <button data-tab="config" class="rail-btn">
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>System</span>
+            <span>Config</span>
           </button>
         </div>
 
-        <div class="dock-speed-box">
-          <div id="dockSpeed" class="dock-speed-val">68</div>
-          <div class="label-micro" style="margin-top:2px;">KM/H</div>
+        <div class="rail-telemetry">
+          <div id="railSpeed" class="rail-spd">74</div>
+          <div class="micro" style="margin-top:2px;">KM/H</div>
+          <div class="micro" style="margin-top:4px;color:var(--ok);" id="railGear">DRIVE</div>
         </div>
       </nav>
 
-      <!-- Active View Container -->
-      <main style="min-width:0;">
+      <!-- Active Screen Stage -->
+      <main>
 
-        <!-- ==================== WINDOW 1: COCKPIT // HOME ==================== -->
-        <section id="view-home" class="view active grid-home">
-          <!-- Left: Vector Tactical Nav + Android Auto Uplink -->
-          <div class="cyber-panel pad stack" style="justify-content:space-between;">
-            <div class="sec-head" style="margin-bottom:0;">
+        <!-- ==================== 1. COCKPIT (HERO 3D CYBERPUNK GPS + SONIC WING) ==================== -->
+        <section id="view-cockpit" class="view active grid-cockpit">
+
+          <!-- Left Hero: 3D Space-Fighter Holographic Cyberpunk GPS Canopy -->
+          <div class="hud-panel pad stack">
+            <div class="sec-bar">
               <div class="sec-title">
-                <span class="tag">AA // UPLINK</span>
-                <span>GOOGLE MAPS · PIXEL 11</span>
+                <span class="pill-tag">HOLO-GPS // 3D</span>
+                <span>CYBERPUNK TACTICAL NAV · PIXEL 11</span>
               </div>
-              <button id="homeLaunchAaBtn" class="btn btn-solid">LAUNCH FASTCARPLAY</button>
-            </div>
-
-            <div class="canvas-box" style="flex:1;min-height:0;">
-              <canvas id="homeMapCanvas" style="width:100%;height:100%;display:block;"></canvas>
-              <div class="canvas-hud-tl">
-                <div style="font-size:15px;font-weight:800;color:var(--accent);">↱ 300m · A40 WESTWAY</div>
-                <div style="color:var(--muted);margin-top:2px;">ETA 03:24 · 11.4 KM · 5G + GPS LOCK</div>
-              </div>
-              <div class="canvas-hud-tr" style="color:var(--ok);">● 720P60 HW</div>
-              <div class="canvas-hud-bl">
-                <span><strong id="homeSpeed" style="color:var(--accent);font-size:14px;">68</strong> KM/H</span>
-                <span><strong id="homeRpm">1840</strong> RPM</span>
-                <span>COOLANT <strong id="homeCoolant" style="color:var(--ok);">89°C</strong></span>
-                <span>ALT <strong id="homeVolt" style="color:var(--warn);">14.2V</strong></span>
+              <div style="display:flex;gap:6px;">
+                <button data-goto="gps" class="goto-btn fbtn" style="padding:5px 10px;font-size:10px;">EXPAND GPS</button>
+                <button id="cockpitAaBtn" class="fbtn fbtn-primary" style="padding:5px 10px;font-size:10px;">ANDROID AUTO</button>
               </div>
             </div>
 
-            <div class="row" style="font-size:11px;">
-              <span class="mono" style="color:var(--muted);">CARLINKIT CPC200-CCPA // PIPEWIRE MULTICHANNEL</span>
-              <span class="mono" style="color:var(--accent);">VITO W447 CAN READY</span>
+            <div class="holo-viewport">
+              <canvas id="cockpitHoloGps" style="width:100%;height:100%;display:block;"></canvas>
+              <div class="holo-overlay holo-tl">
+                <div style="font-size:15px;font-weight:800;color:var(--accent);text-shadow:0 0 10px rgba(var(--accent-rgb),0.5);">↱ 300m · A40 WESTWAY</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:2px;">VECTOR LOCK · ETA 03:54 · 11.4 KM · 5G+GNSS</div>
+              </div>
+              <div class="holo-overlay holo-tr" style="text-align:right;">
+                <div style="color:var(--ok);font-weight:700;">● 12 SATS // 10HZ</div>
+                <div style="font-size:9.5px;color:var(--muted);">FASTCARPLAY 720P60</div>
+              </div>
+              <div class="holo-overlay holo-bl">
+                <span>VEL <strong id="cSpeed" style="color:var(--accent);font-size:14px;">74</strong> KM/H</span>
+                <span>THRUST <strong id="cRpm" style="color:var(--accent2);">2050</strong> RPM</span>
+                <span>CORE <strong id="cCoolant" style="color:var(--ok);">89°C</strong></span>
+                <span>BUS <strong id="cVolt" style="color:var(--amber);">14.2V</strong></span>
+                <span>BOOST <strong id="cBoost">146</strong> kPa</span>
+              </div>
             </div>
           </div>
 
-          <!-- Right: Dual-Source Sonic Deck + Quick System Tiles -->
+          <!-- Right Wing: Dual-Source Sonic Deck + Fighter Status Pods -->
           <div class="stack">
-            <div class="cyber-panel pad stack">
-              <div class="sec-head" style="margin-bottom:0;">
-                <div class="sec-title"><span class="tag">AUDIO</span><span>DUAL-SOURCE DECK</span></div>
-                <span id="homeVolBadge" class="mono" style="font-size:11px;color:var(--accent);">80% // VITO VAN EQ</span>
+            <!-- Sonic Dual-Source Deck -->
+            <div class="hud-panel pad stack">
+              <div class="sec-bar">
+                <div class="sec-title"><span class="pill-tag">SONIC</span><span>AUDIO CORE</span></div>
+                <span id="cAudioMeta" class="mono" style="font-size:10.5px;color:var(--accent);">80% · VITO VAN EQ</span>
               </div>
 
-              <!-- 1-Tap Source Switch: 60GB SSD vs Pixel 11 -->
-              <div class="source-switch">
-                <button id="homeSrcSsd" class="source-tab active">60GB SSD VAULT</button>
-                <button id="homeSrcPhone" class="source-tab">PIXEL 11 (BT/AA)</button>
+              <div class="seg-switch">
+                <button id="cSrcSsd" class="seg-btn active">60GB SSD DRIVE</button>
+                <button id="cSrcPhone" class="seg-btn">PIXEL 11 (BT/AA)</button>
               </div>
 
-              <!-- Track Identity -->
-              <div style="padding:4px 0;">
-                <div id="homeTrackTitle" style="font-size:20px;font-weight:800;letter-spacing:0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Midnight Autobahn (Demo)</div>
-                <div id="homeTrackSub" class="mono" style="font-size:11px;color:var(--muted);margin-top:3px;">60GB SSD · FLAC → MB BLUETOOTH (VITO)</div>
+              <div>
+                <div id="cTrackTitle" style="font-size:18px;font-weight:800;letter-spacing:0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Midnight Autobahn (Demo)</div>
+                <div id="cTrackArtist" class="mono" style="font-size:10.5px;color:var(--muted);margin-top:2px;">60GB SSD · FLAC → MB BLUETOOTH (2016 VITO)</div>
               </div>
 
-              <!-- Live Audio Spectrum Visualizer Canvas -->
-              <div class="canvas-box" style="height:68px;">
-                <canvas id="specCanvas" style="width:100%;height:68px;display:block;"></canvas>
-                <div class="canvas-hud-tr" style="padding:2px 6px;font-size:10px;color:var(--accent);" id="homeCodecTag">FLAC · 48kHz</div>
+              <!-- Live Holographic Waveform / Spectrum -->
+              <div class="holo-viewport" style="flex:none;height:74px;">
+                <canvas id="cSpecCanvas" style="width:100%;height:74px;display:block;"></canvas>
+                <div class="holo-overlay holo-tr" style="padding:2px 6px;font-size:9.5px;color:var(--accent);" id="cCodec">FLAC · 48kHz</div>
               </div>
 
-              <!-- Transport Controls -->
-              <div class="row" style="justify-content:center;gap:14px;padding-top:2px;">
-                <button id="homePrevBtn" class="btn" style="padding:8px 14px;font-size:14px;">⏮</button>
-                <button id="homePlayBtn" class="btn btn-solid" style="padding:10px 24px;font-size:16px;">⏸</button>
-                <button id="homeNextBtn" class="btn" style="padding:8px 14px;font-size:14px;">⏭</button>
+              <div class="row" style="justify-content:center;gap:12px;">
+                <button id="cPrevBtn" class="fbtn" style="padding:8px 14px;font-size:14px;">⏮</button>
+                <button id="cPlayBtn" class="fbtn fbtn-primary" style="padding:9px 24px;font-size:15px;">⏸</button>
+                <button id="cNextBtn" class="fbtn" style="padding:8px 14px;font-size:14px;">⏭</button>
               </div>
             </div>
 
-            <!-- Bottom Quick Jump HUD Cards -->
-            <div class="grid-2" style="display:grid;gap:10px;flex:1;">
-              <button data-goto="player" class="cyber-panel pad goto-btn" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;color:var(--text);">
+            <!-- Fighter Voice AI Quick Command Pod -->
+            <div class="hud-panel pad stack" style="gap:6px;">
+              <div class="row">
+                <div class="sec-title" style="font-size:12px;"><span class="pill-tag">VOICE AI</span><span>LOCAL WAKE // PIXEL 11 NAV</span></div>
+                <span class="mono" style="font-size:10px;color:var(--ok);">● ARMED</span>
+              </div>
+              <div class="mono" style="font-size:10.5px;color:var(--muted);">Say <span style="color:var(--accent);">"Hey Vito, navigate to..."</span> · <span style="color:var(--accent);">"Play SSD"</span> · <span style="color:var(--accent);">"Fault codes"</span></div>
+              <div style="display:flex;gap:6px;">
+                <button id="quickVoiceNavBtn" class="fbtn" style="flex:1;padding:6px 8px;font-size:10px;">TEST "NAVIGATE TO..."</button>
+                <button data-goto="obd" class="goto-btn fbtn fbtn-ghost" style="padding:6px 10px;font-size:10px;">VITO OBD</button>
+              </div>
+            </div>
+
+            <!-- Bottom Twin Telemetry Pods -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;">
+              <button data-goto="sonic" class="hud-panel pad goto-btn" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--text);">
                 <div class="row">
-                  <span class="label-micro">60GB SSD DRIVE</span>
-                  <span id="homeSsdBadge" class="mono" style="font-size:10px;color:var(--ok);border:1px solid var(--ok);padding:1px 5px;">RO SAFE</span>
+                  <span class="micro">60GB SSD VAULT</span>
+                  <span id="cSsdTag" class="mono" style="font-size:9.5px;color:var(--ok);border:1px solid var(--ok);padding:1px 5px;border-radius:3px;">RO SAFE</span>
                 </div>
                 <div>
-                  <div class="mono" style="font-size:18px;font-weight:800;color:var(--accent);" id="homeSsdFree">43.5 GB FREE</div>
-                  <div class="label-micro" style="margin-top:2px;">EQ · TRACKS · BT MIXER →</div>
+                  <div id="cSsdFree" class="mono" style="font-size:19px;font-weight:800;color:var(--accent);">33.6 GB FREE</div>
+                  <div class="micro" style="margin-top:2px;">EQ · LIBRARY · BT →</div>
                 </div>
               </button>
 
-              <button data-goto="obd" class="cyber-panel pad goto-btn" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;color:var(--text);">
+              <button data-goto="obd" class="hud-panel pad goto-btn" style="text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:var(--text);">
                 <div class="row">
-                  <span class="label-micro">VITO W447 OBD</span>
-                  <span class="mono" style="font-size:10px;color:var(--accent);border:1px solid var(--accent);padding:1px 5px;">CAN-HS</span>
+                  <span class="micro">W447 CAN-BUS</span>
+                  <span class="mono" style="font-size:9.5px;color:var(--accent);border:1px solid var(--accent);padding:1px 5px;border-radius:3px;">VGATE</span>
                 </div>
                 <div>
-                  <div class="mono" style="font-size:18px;font-weight:800;color:var(--ok);">0 FAULTS</div>
-                  <div class="label-micro" style="margin-top:2px;">VGATE LIVE GAUGES →</div>
+                  <div class="mono" style="font-size:19px;font-weight:800;color:var(--ok);">NOMINAL</div>
+                  <div class="micro" style="margin-top:2px;">0 DTCS · TURBO OK →</div>
                 </div>
               </button>
             </div>
           </div>
         </section>
 
-        <!-- ==================== WINDOW 2: SONIC // SOUND PLAYER + BT + 60GB SSD ==================== -->
-        <section id="view-player" class="view grid-2">
-          <!-- Left: Car BT Router + Volume Mixer + 5-Band EQ -->
-          <div class="stack">
-            <div class="cyber-panel pad stack">
-              <div class="sec-head" style="margin-bottom:0;">
-                <div class="sec-title"><span class="tag">BT A2DP</span><span>CAR BLUETOOTH ROUTER</span></div>
-                <button id="btConnectBtn" class="btn btn-solid" style="padding:5px 10px;font-size:11px;">CONNECTED</button>
+        <!-- ==================== 2. HOLO-GPS (FULL CYBERPUNK 3D GPS + FASTCARPLAY UPLINK) ==================== -->
+        <section id="view-gps" class="view stack">
+          <!-- Full-Width 3D Holographic Cyberpunk GPS Viewport -->
+          <div class="hud-panel pad stack" style="flex:1.55;min-height:0;">
+            <div class="sec-bar">
+              <div class="sec-title">
+                <span class="pill-tag">3D VECTOR GPS</span>
+                <span>CYBERPUNK NAVIGATION CANOPY + FASTCARPLAY UPLINK</span>
               </div>
+              <div style="display:flex;gap:6px;">
+                <button id="gpsVoiceRouteBtn" class="fbtn fbtn-voice" style="padding:5px 10px;font-size:10px;">◎ VOICE ROUTE</button>
+                <button id="aaNightBtn" class="fbtn" style="padding:5px 10px;font-size:10px;">NIGHT: ON</button>
+                <button id="aaToggleBtn" class="fbtn fbtn-primary" style="padding:5px 12px;font-size:10px;">LAUNCH GOOGLE MAPS (AA)</button>
+              </div>
+            </div>
 
-              <div id="btDeviceList" class="stack" style="gap:6px;"></div>
+            <div class="holo-viewport">
+              <canvas id="fullHoloGps" style="width:100%;height:100%;display:block;"></canvas>
+              <div class="holo-overlay holo-tl">
+                <div style="font-size:16px;font-weight:800;color:var(--accent);">↱ NEXT WAYPOINT · 300M RIGHT ONTO A40 WESTWAY</div>
+                <div style="font-size:10.5px;color:var(--muted);margin-top:2px;">DESTINATION: HEATHROW TERMINAL 5 · 11.4 KM · ETA 03:54</div>
+              </div>
+              <div class="holo-overlay holo-tr" style="text-align:right;">
+                <div style="color:var(--ok);font-weight:700;">PIXEL 11 GNSS // 5G UPLINK</div>
+                <div class="mono" style="font-size:10px;color:var(--text);margin-top:2px;">51.5154° N, 0.2286° W · ALT 28m</div>
+              </div>
+            </div>
+          </div>
 
-              <div class="stack" style="gap:10px;padding-top:6px;border-top:1px solid var(--border);">
+          <!-- Bottom FastCarPlay + Projection Tuning Deck -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex-shrink:0;">
+            <div class="hud-panel pad stack" style="gap:6px;">
+              <div class="sec-title" style="font-size:12px;"><span class="pill-tag">FASTCARPLAY</span><span>CARLINKIT CPC200-CCPA VIDEO</span></div>
+              <div class="hud-row">
+                <div><div style="font-size:12px;font-weight:700;">Android Auto Resolution</div><div class="micro">720p60 HW H.264 optimal for Pi 3B+</div></div>
+                <div style="display:flex;gap:4px;">
+                  <button data-res="480p" class="res-btn fbtn fbtn-ghost" style="padding:4px 7px;font-size:10px;">480P</button>
+                  <button data-res="720p" class="res-btn fbtn fbtn-primary" style="padding:4px 7px;font-size:10px;">720P</button>
+                  <button data-res="1080p" class="res-btn fbtn fbtn-ghost" style="padding:4px 7px;font-size:10px;">1080P</button>
+                </div>
+              </div>
+              <div class="hud-row">
+                <div style="flex:1;">
+                  <div class="row" style="margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">UI DPI Scale</span><span id="aaDpiVal" class="mono" style="font-size:11px;color:var(--accent);">140 DPI</span></div>
+                  <input id="aaDpiSlider" type="range" min="100" max="200" step="10" value="140" />
+                </div>
+                <button id="aaLhdBtn" class="fbtn" style="padding:5px 9px;font-size:10px;">LHD</button>
+              </div>
+            </div>
+
+            <div class="hud-panel pad stack" style="gap:6px;">
+              <div class="sec-title" style="font-size:12px;"><span class="pill-tag">PIPEWIRE</span><span>NAV AUDIO &amp; VOICE MIC</span></div>
+              <div class="hud-row">
+                <div><div style="font-size:12px;font-weight:700;">Assistant / Call Mic</div><div class="micro">Phone mic recommended with Pixel 11</div></div>
+                <div style="display:flex;gap:4px;">
+                  <button data-mic="phone" class="mic-btn fbtn fbtn-primary" style="padding:4px 7px;font-size:10px;">PHONE</button>
+                  <button data-mic="car" class="mic-btn fbtn fbtn-ghost" style="padding:4px 7px;font-size:10px;">USB MIC</button>
+                  <button data-mic="box" class="mic-btn fbtn fbtn-ghost" style="padding:4px 7px;font-size:10px;">DONGLE</button>
+                </div>
+              </div>
+              <div class="hud-row">
+                <div style="flex:1;">
+                  <div class="row" style="margin-bottom:4px;"><span style="font-size:12px;font-weight:700;">Nav Voice Music Ducking</span><span id="aaFadeVal" class="mono" style="font-size:11px;color:var(--accent);">25%</span></div>
+                  <input id="aaFadeSlider" type="range" min="0" max="100" step="5" value="25" />
+                </div>
+                <span class="mono" style="font-size:10px;color:var(--ok);">PIPE ARMED</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. SONIC (DUAL-SOURCE PLAYER + CAR BT + 60GB SSD + EQ) ==================== -->
+        <section id="view-sonic" class="view grid-2">
+          <!-- Left: Car BT Router + Gain Mixer + 5-Band Parametric EQ -->
+          <div class="stack">
+            <div class="hud-panel pad stack">
+              <div class="sec-bar">
+                <div class="sec-title"><span class="pill-tag">BT A2DP</span><span>CAR BLUETOOTH MATRIX</span></div>
+                <button id="btConnectBtn" class="fbtn fbtn-primary" style="padding:4px 10px;font-size:10px;">CONNECTED</button>
+              </div>
+              <div id="btDeviceList" class="stack" style="gap:5px;"></div>
+              <div class="stack" style="gap:8px;padding-top:6px;border-top:1px solid var(--line);">
                 <div>
-                  <div class="row" style="margin-bottom:5px;">
-                    <span class="label-micro">MUSIC OUTPUT GAIN (SSD / PHONE)</span>
-                    <span id="musicVolLabel" class="mono" style="font-size:12px;color:var(--accent);">80%</span>
-                  </div>
+                  <div class="row" style="margin-bottom:4px;"><span class="micro">MUSIC GAIN (60GB SSD / PIXEL 11)</span><span id="musicVolVal" class="mono" style="font-size:11px;color:var(--accent);">80%</span></div>
                   <input id="musicVolSlider" type="range" min="0" max="100" value="80" />
                 </div>
                 <div>
-                  <div class="row" style="margin-bottom:5px;">
-                    <span class="label-micro">GOOGLE MAPS NAV VOICE GAIN</span>
-                    <span id="navVolLabel" class="mono" style="font-size:12px;color:var(--accent2);">95%</span>
-                  </div>
+                  <div class="row" style="margin-bottom:4px;"><span class="micro">NAVIGATION VOICE PROMPT GAIN</span><span id="navVolVal" class="mono" style="font-size:11px;color:var(--accent2);">95%</span></div>
                   <input id="navVolSlider" type="range" min="0" max="100" value="95" />
                 </div>
               </div>
             </div>
 
-            <!-- 5-Band Graphic EQ with Live Curve -->
-            <div class="cyber-panel pad stack" style="flex:1;">
-              <div class="sec-head" style="margin-bottom:0;">
-                <div class="sec-title"><span class="tag">DSP</span><span>5-BAND EQUALIZER (MPV)</span></div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button data-eq="vito_van" class="eq-preset btn btn-solid" style="padding:4px 8px;font-size:10px;">VITO VAN</button>
-                  <button data-eq="bass_boost" class="eq-preset btn btn-muted" style="padding:4px 8px;font-size:10px;">BASS+</button>
-                  <button data-eq="voice_nav" class="eq-preset btn btn-muted" style="padding:4px 8px;font-size:10px;">VOICE</button>
-                  <button data-eq="flat" class="eq-preset btn btn-muted" style="padding:4px 8px;font-size:10px;">FLAT</button>
+            <div class="hud-panel pad stack" style="flex:1;">
+              <div class="sec-bar">
+                <div class="sec-title"><span class="pill-tag">DSP</span><span>5-BAND EQUALIZER (MPV)</span></div>
+                <div style="display:flex;gap:4px;">
+                  <button data-eq="vito_van" class="eq-preset fbtn fbtn-primary" style="padding:3px 7px;font-size:9.5px;">VITO VAN</button>
+                  <button data-eq="bass_boost" class="eq-preset fbtn fbtn-ghost" style="padding:3px 7px;font-size:9.5px;">BASS+</button>
+                  <button data-eq="voice_nav" class="eq-preset fbtn fbtn-ghost" style="padding:3px 7px;font-size:9.5px;">VOICE</button>
+                  <button data-eq="flat" class="eq-preset fbtn fbtn-ghost" style="padding:3px 7px;font-size:9.5px;">FLAT</button>
                 </div>
               </div>
-              <div class="canvas-box" style="height:74px;">
-                <canvas id="eqCurveCanvas" style="width:100%;height:74px;display:block;"></canvas>
+              <div class="holo-viewport" style="flex:none;height:72px;">
+                <canvas id="eqCurveCanvas" style="width:100%;height:72px;display:block;"></canvas>
               </div>
               <div id="eqSliders" class="eq-grid"></div>
             </div>
           </div>
 
           <!-- Right: 60 GB SSD Local Music Vault -->
-          <div class="cyber-panel pad stack">
-            <div class="sec-head" style="margin-bottom:0;">
-              <div class="sec-title"><span class="tag">60GB SSD</span><span>/MEDIA/SSD/MUSIC VAULT</span></div>
+          <div class="hud-panel pad stack">
+            <div class="sec-bar">
+              <div class="sec-title"><span class="pill-tag">60GB SSD</span><span>/MEDIA/SSD/MUSIC VAULT</span></div>
               <div style="display:flex;gap:6px;">
-                <button id="rescanSsdBtn" class="btn" style="padding:5px 10px;font-size:10px;">RESCAN</button>
-                <button id="toggleSsdRwBtn" class="btn btn-muted" style="padding:5px 10px;font-size:10px;">UNLOCK RW</button>
+                <button id="rescanSsdBtn" class="fbtn" style="padding:4px 9px;font-size:10px;">RESCAN</button>
+                <button id="toggleSsdRwBtn" class="fbtn fbtn-ghost" style="padding:4px 9px;font-size:10px;">UNLOCK RW</button>
               </div>
             </div>
 
-            <div class="source-switch">
-              <button id="playerSrcSsd" class="source-tab active">PLAY FROM 60GB SSD</button>
-              <button id="playerSrcPhone" class="source-tab">PLAY FROM PIXEL 11</button>
+            <div class="seg-switch">
+              <button id="sSrcSsd" class="seg-btn active">PLAY FROM 60GB SSD</button>
+              <button id="sSrcPhone" class="seg-btn">PLAY FROM PIXEL 11</button>
             </div>
 
             <div>
-              <div class="row" style="margin-bottom:5px;">
-                <span id="ssdCapText" class="mono" style="font-size:11px;color:var(--text);">12.4 GB USED / 55.9 GB TOTAL</span>
-                <span id="ssdModeText" class="mono" style="font-size:11px;color:var(--ok);">READ-ONLY // POWER-CUT SAFE</span>
+              <div class="row" style="margin-bottom:4px;">
+                <span id="ssdCapText" class="mono" style="font-size:11px;">12.4 GB USED / 46.0 GB MEDIA PARTITION</span>
+                <span id="ssdModeText" class="mono" style="font-size:10.5px;color:var(--ok);">RO // POWER-CUT SAFE</span>
               </div>
-              <div class="cyber-bar"><div id="ssdBarFill" class="cyber-bar-fill" style="width:22%;"></div></div>
+              <div class="energy-bar"><div id="ssdBarFill" class="energy-fill" style="width:27%;"></div></div>
             </div>
 
-            <div class="row" style="gap:8px;">
-              <input id="trackSearch" class="search-input" style="flex:1;" type="text" placeholder="SEARCH 60GB SSD TRACKS, FOLDERS, FLAC/MP3..." />
-              <button id="shuffleBtn" class="btn btn-muted" style="padding:8px 12px;font-size:11px;">SHUFFLE: OFF</button>
+            <div class="row" style="gap:6px;">
+              <input id="trackSearch" class="hud-input" style="flex:1;" type="text" placeholder="SEARCH 60GB SSD TRACKS, ALBUMS, FLAC / MP3..." />
+              <button id="shuffleBtn" class="fbtn fbtn-ghost" style="padding:7px 10px;font-size:10px;">SHUFFLE: OFF</button>
             </div>
 
-            <div id="trackList" class="track-list" style="flex:1;"></div>
+            <div id="trackList" class="track-list"></div>
           </div>
         </section>
 
-        <!-- ==================== WINDOW 3: TELEMETRY // VITO W447 OBD-II ==================== -->
+        <!-- ==================== 4. VITO OBD-II (FIGHTER SHIP DIAGNOSTICS) ==================== -->
         <section id="view-obd" class="view stack">
-          <div class="cyber-panel pad row">
+          <div class="hud-panel pad row" style="flex-shrink:0;">
             <div>
-              <div class="sec-title"><span class="tag">W447 CAN</span><span>2016 MERCEDES-BENZ VITO TELEMETRY</span></div>
-              <div id="obdAdapterLine" class="mono" style="font-size:11px;color:var(--muted);margin-top:4px;">ADAPTER: VGATE VLINKER FS USB / ICAR PRO BT (ISO 15765-4)</div>
+              <div class="sec-title"><span class="pill-tag">W447 CAN-HS</span><span>2016 MERCEDES-BENZ VITO FLIGHT TELEMETRY</span></div>
+              <div id="obdAdapterLine" class="mono" style="font-size:10.5px;color:var(--muted);margin-top:3px;">LINK: VGATE VLINKER FS USB / ICAR PRO BT (ISO 15765-4)</div>
             </div>
             <div style="display:flex;gap:8px;">
-              <button id="scanDtcBtn" class="btn">SCAN ECU FAULTS</button>
-              <button id="clearDtcBtn" class="btn btn-danger">CLEAR DTCS</button>
+              <button id="scanDtcBtn" class="fbtn">SCAN ECU FAULTS</button>
+              <button id="clearDtcBtn" class="fbtn fbtn-danger">CLEAR DTCS</button>
             </div>
           </div>
 
-          <!-- Dual Arc Gauges (Speed + RPM) -->
-          <div class="grid-2" style="display:grid;gap:8px;flex:1;min-height:0;">
-            <div class="cyber-panel pad stack">
-              <div class="label-micro">VEHICLE VELOCITY // ISO-CAN</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;min-height:0;">
+            <div class="hud-panel pad stack">
+              <div class="row"><span class="micro">GROUND VELOCITY // CAN-BUS</span><span class="mono" style="font-size:10px;color:var(--accent);">KM/H</span></div>
               <canvas id="speedGaugeCanvas" style="width:100%;flex:1;min-height:155px;display:block;"></canvas>
             </div>
-            <div class="cyber-panel pad stack">
-              <div class="label-micro">ENGINE TACHOMETER // CDI DIESEL</div>
+            <div class="hud-panel pad stack">
+              <div class="row"><span class="micro">TURBO DIESEL THRUST // CDI</span><span class="mono" style="font-size:10px;color:var(--accent2);">RPM</span></div>
               <canvas id="rpmGaugeCanvas" style="width:100%;flex:1;min-height:155px;display:block;"></canvas>
             </div>
           </div>
 
-          <!-- 6 Live Sensor Tiles -->
-          <div class="grid-6" style="display:grid;gap:8px;">
-            <div class="stat-tile">
-              <span class="label-micro">COOLANT</span>
-              <span class="stat-val" style="color:var(--ok);"><span id="obdCoolant">89.0</span>°C</span>
-              <span class="label-micro" style="color:var(--ok);">OPTIMAL</span>
-            </div>
-            <div class="stat-tile">
-              <span class="label-micro">BATTERY</span>
-              <span class="stat-val" style="color:var(--warn);"><span id="obdVolt">14.2</span>V</span>
-              <span class="label-micro">ALT CHARGE</span>
-            </div>
-            <div class="stat-tile">
-              <span class="label-micro">LOAD</span>
-              <span class="stat-val" style="color:var(--accent);"><span id="obdLoad">34</span>%</span>
-              <span class="label-micro">ENGINE TORQ</span>
-            </div>
-            <div class="stat-tile">
-              <span class="label-micro">BOOST / MAP</span>
-              <span class="stat-val"><span id="obdBoost">134</span> <span style="font-size:12px;">kPa</span></span>
-              <span class="label-micro">TURBO INTAKE</span>
-            </div>
-            <div class="stat-tile">
-              <span class="label-micro">FUEL TANK</span>
-              <span class="stat-val"><span id="obdFuel">76</span>%</span>
-              <span class="label-micro">EST RANGE</span>
-            </div>
-            <div class="stat-tile">
-              <span class="label-micro">SPEED MPH</span>
-              <span class="stat-val"><span id="obdMph">42.3</span></span>
-              <span class="label-micro">IMPERIAL</span>
-            </div>
+          <div class="pod-grid-6" style="flex-shrink:0;">
+            <div class="sensor-pod"><span class="micro">COOLANT</span><span class="pod-val" style="color:var(--ok);"><span id="obdCoolant">89.0</span>°C</span><span class="micro" style="color:var(--ok);">OPTIMAL</span></div>
+            <div class="sensor-pod"><span class="micro">BATTERY</span><span class="pod-val" style="color:var(--amber);"><span id="obdVolt">14.2</span>V</span><span class="micro">ALT OK</span></div>
+            <div class="sensor-pod"><span class="micro">LOAD</span><span class="pod-val" style="color:var(--accent);"><span id="obdLoad">36</span>%</span><span class="micro">TORQUE</span></div>
+            <div class="sensor-pod"><span class="micro">BOOST</span><span class="pod-val"><span id="obdBoost">146</span><span style="font-size:11px;">kPa</span></span><span class="micro">MANIFOLD</span></div>
+            <div class="sensor-pod"><span class="micro">FUEL</span><span class="pod-val"><span id="obdFuel">76</span>%</span><span class="micro">TANK EST</span></div>
+            <div class="sensor-pod"><span class="micro">IMPERIAL</span><span class="pod-val"><span id="obdMph">46.0</span></span><span class="micro">MPH</span></div>
           </div>
 
-          <!-- ECU Fault Log Terminal -->
-          <div class="cyber-panel pad">
-            <div class="label-micro" style="margin-bottom:6px;">ECU DIAGNOSTIC TERMINAL // MERCEDES W447</div>
-            <div id="dtcTerminal" class="mono" style="font-size:12px;color:var(--ok);background:rgba(4,7,14,0.85);border:1px solid var(--border);padding:8px 12px;">
+          <div class="hud-panel pad" style="flex-shrink:0;">
+            <div class="micro" style="margin-bottom:5px;">ECU DIAGNOSTIC CONSOLE // MERCEDES-BENZ W447</div>
+            <div id="dtcTerminal" class="mono" style="font-size:11.5px;color:var(--ok);background:rgba(2,6,14,0.86);border:1px solid var(--line);border-radius:6px;padding:8px 11px;">
               [OK] ZERO ACTIVE DIAGNOSTIC TROUBLE CODES (DTC) ON VITO W447 CAN-HS BUS.
             </div>
           </div>
         </section>
 
-        <!-- ==================== WINDOW 4: OPTICS // REVERSE CAMERA ==================== -->
-        <section id="view-camera" class="view stack">
-          <div class="cyber-panel pad stack" style="flex:1;min-height:0;">
-            <div class="sec-head" style="margin-bottom:0;">
-              <div class="sec-title"><span class="tag" style="color:var(--danger);border-color:var(--danger);">OPTICS // R</span><span>TACTICAL REVERSE CAMERA (/DEV/FB0)</span></div>
-              <div style="display:flex;gap:8px;">
-                <button id="toggleNightVisBtn" class="btn btn-muted" style="padding:5px 10px;font-size:10px;">NIGHT BOOST: OFF</button>
-                <button id="launchFbCamBtn" class="btn btn-danger-solid" style="padding:5px 12px;font-size:11px;">ENGAGE /DEV/FB0 CAM</button>
+        <!-- ==================== 5. OPTICS // TACTICAL REVERSE CAMERA ==================== -->
+        <section id="view-optics" class="view stack">
+          <div class="hud-panel pad stack" style="flex:1;min-height:0;">
+            <div class="sec-bar">
+              <div class="sec-title"><span class="pill-tag" style="color:#ff5c7c;border-color:var(--danger);background:rgba(255,42,85,0.16);">REAR OPTICS</span><span>TACTICAL REVERSE CANOPY (/DEV/FB0)</span></div>
+              <div style="display:flex;gap:6px;">
+                <button id="toggleNvBtn" class="fbtn fbtn-ghost" style="padding:5px 10px;font-size:10px;">NVG BOOST: OFF</button>
+                <button id="engageFbCamBtn" class="fbtn fbtn-danger" style="padding:5px 12px;font-size:10px;">ENGAGE /DEV/FB0 CAM</button>
               </div>
             </div>
 
-            <div class="canvas-box" style="flex:1;min-height:0;">
+            <div class="holo-viewport">
               <canvas id="camCanvas" style="width:100%;height:100%;display:block;"></canvas>
-              <div class="canvas-hud-tl" style="border-color:var(--danger);color:#ff6b8b;">
-                ● REC / LIVE · /DEV/VIDEO0 → /DEV/FB0 (0-COPY MMAP)
-              </div>
-              <div class="canvas-hud-tr" id="camDistBadge" style="color:var(--ok);">CLEAR // 1.80M</div>
+              <div class="holo-overlay holo-tl" style="border-color:var(--danger);color:#ff6b8b;">● LIVE OPTICS · /DEV/VIDEO0 → /DEV/FB0 (0-COPY MMAP)</div>
+              <div class="holo-overlay holo-tr" style="color:var(--ok);">SONAR CLEAR // 1.80M</div>
             </div>
 
-            <div class="row" style="gap:14px;">
+            <div class="row" style="flex-shrink:0;gap:14px;">
               <div style="flex:1;min-width:220px;display:flex;align-items:center;gap:10px;">
-                <span class="label-micro" style="white-space:nowrap;">STEERING TRAJECTORY:</span>
-                <input id="steerSlider" type="range" min="-35" max="35" value="-12" />
-                <span id="steerReadout" class="mono" style="font-size:13px;color:var(--accent);width:46px;text-align:right;">-12°</span>
+                <span class="micro" style="white-space:nowrap;">STEERING VECTOR:</span>
+                <input id="steerSlider" type="range" min="-35" max="35" value="-14" />
+                <span id="steerReadout" class="mono" style="font-size:12.5px;color:var(--accent);width:42px;text-align:right;">-14°</span>
               </div>
-              <div style="display:flex;gap:8px;">
-                <button id="toggleMirrorBtn" class="btn btn-solid" style="padding:6px 12px;font-size:11px;">MIRROR: ON</button>
-                <button id="toggleGuidesBtn" class="btn btn-solid" style="padding:6px 12px;font-size:11px;">GUIDES: ON</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== WINDOW 5: UPLINK // ANDROID AUTO (FASTCARPLAY) ==================== -->
-        <section id="view-aa" class="view stack">
-          <div class="cyber-panel pad row">
-            <div>
-              <div class="sec-title"><span class="tag">FASTCARPLAY</span><span>WIRELESS ANDROID AUTO &amp; CARPLAY UPLINK</span></div>
-              <div class="mono" style="font-size:11px;color:var(--muted);margin-top:4px;">PIXEL 11 GOOGLE MAPS + 5G INTERNET // CARLINKIT CPC200-CCPA (1314:1520)</div>
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button id="aaNightBtn" class="btn">NIGHT MODE: ON</button>
-              <button id="aaToggleBtn" class="btn btn-solid">START ANDROID AUTO</button>
-            </div>
-          </div>
-
-          <div class="grid-2" style="display:grid;gap:10px;">
-            <div class="cyber-panel pad stack">
-              <div class="sec-title"><span class="tag">VIDEO</span><span>PROJECTION TUNING (PI 3B+)</span></div>
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:13px;font-weight:700;">Android Auto Resolution</div>
-                  <div class="label-micro">720p60 recommended for buttery Pi 3B+ HW decode</div>
-                </div>
-                <div style="display:flex;gap:4px;">
-                  <button data-res="480p" class="res-btn btn btn-muted" style="padding:4px 8px;font-size:10px;">480P</button>
-                  <button data-res="720p" class="res-btn btn btn-solid" style="padding:4px 8px;font-size:10px;">720P</button>
-                  <button data-res="1080p" class="res-btn btn btn-muted" style="padding:4px 8px;font-size:10px;">1080P</button>
-                </div>
-              </div>
-              <div class="toggle-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-                <div class="row">
-                  <span style="font-size:13px;font-weight:700;">Android Auto UI DPI Scale</span>
-                  <span id="aaDpiVal" class="mono" style="color:var(--accent);">140 DPI</span>
-                </div>
-                <input id="aaDpiSlider" type="range" min="100" max="200" step="10" value="140" />
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:13px;font-weight:700;">Vito Driving Side (LHD / RHD)</div>
-                  <div class="label-micro">Places Android Auto dock closest to driver</div>
-                </div>
-                <button id="aaLhdBtn" class="btn" style="padding:5px 10px;font-size:11px;">LHD (LEFT)</button>
-              </div>
-            </div>
-
-            <div class="cyber-panel pad stack">
-              <div class="sec-title"><span class="tag">AUDIO &amp; MIC</span><span>PIPEWIRE MULTICHANNEL BRIDGE</span></div>
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:13px;font-weight:700;">Voice Assistant / Call Microphone</div>
-                  <div class="label-micro">Phone mic works best with Pixel 11 wireless AA</div>
-                </div>
-                <div style="display:flex;gap:4px;">
-                  <button data-mic="phone" class="mic-btn btn btn-solid" style="padding:4px 8px;font-size:10px;">PHONE</button>
-                  <button data-mic="car" class="mic-btn btn btn-muted" style="padding:4px 8px;font-size:10px;">USB MIC</button>
-                  <button data-mic="box" class="mic-btn btn btn-muted" style="padding:4px 8px;font-size:10px;">DONGLE</button>
-                </div>
-              </div>
-              <div class="toggle-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-                <div class="row">
-                  <span style="font-size:13px;font-weight:700;">Nav Voice Music Ducking Level</span>
-                  <span id="aaFadeVal" class="mono" style="color:var(--accent);">25% (-12 dB)</span>
-                </div>
-                <input id="aaFadeSlider" type="range" min="0" max="100" step="5" value="25" />
-              </div>
-              <div class="toggle-row">
-                <div>
-                  <div style="font-size:13px;font-weight:700;">FastCarPlay Pipe IPC</div>
-                  <div class="label-micro">/tmp/fastcarplay_pipe · Hardware Reverse Override</div>
-                </div>
-                <span class="mono" style="font-size:11px;color:var(--ok);">ARMED</span>
+              <div style="display:flex;gap:6px;">
+                <button id="toggleMirrorBtn" class="fbtn fbtn-primary" style="padding:6px 11px;font-size:10px;">MIRROR: ON</button>
+                <button id="toggleGuidesBtn" class="fbtn fbtn-primary" style="padding:6px 11px;font-size:10px;">GUIDES: ON</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== WINDOW 6: SYSTEM // ALL SETTINGS ==================== -->
-        <section id="view-settings" class="view grid-2">
-          <!-- Left: Cyberpunk Display & Theme Settings -->
-          <div class="cyber-panel pad stack">
-            <div class="sec-head" style="margin-bottom:0;">
-              <div class="sec-title"><span class="tag">VISUAL</span><span>CYBERPUNK HUD &amp; DISPLAY</span></div>
-              <span class="label-micro">1920×1080 @ 60HZ</span>
+        <!-- ==================== 6. CONFIG // FIGHTER HUD, VOICE AI & 60GB SSD ==================== -->
+        <section id="view-config" class="view grid-2">
+          <!-- Left: Fighter Canopy Theme + Voice AI -->
+          <div class="hud-panel pad stack">
+            <div class="sec-bar">
+              <div class="sec-title"><span class="pill-tag">CANOPY</span><span>FIGHTER HUD &amp; LOCAL VOICE AI</span></div>
+              <span class="micro">1920×1080 @ 60HZ</span>
             </div>
 
             <div>
-              <div class="label-micro" style="margin-bottom:8px;">NEON ACCENT PALETTE</div>
+              <div class="micro" style="margin-bottom:6px;">HOLOGRAPHIC ACCENT PALETTE</div>
               <div class="swatch-grid">
-                <button data-theme="cyan" class="swatch active"><span class="dot" style="background:#00f0ff;"></span>CYAN</button>
-                <button data-theme="gold" class="swatch"><span class="dot" style="background:#fcee0a;"></span>GOLD</button>
-                <button data-theme="crimson" class="swatch"><span class="dot" style="background:#ff2a55;"></span>CRIMSON</button>
+                <button data-theme="cyan" class="swatch active"><span class="dot" style="background:#00e8ff;"></span>CYAN</button>
+                <button data-theme="gold" class="swatch"><span class="dot" style="background:#ffd000;"></span>GOLD</button>
+                <button data-theme="crimson" class="swatch"><span class="dot" style="background:#ff2e5b;"></span>CRIMSON</button>
                 <button data-theme="emerald" class="swatch"><span class="dot" style="background:#00ff9d;"></span>EMERALD</button>
               </div>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">CRT / HUD Micro-Scanlines</div>
-                <div class="label-micro">Subtle tactical cockpit texture overlay</div>
-              </div>
-              <button id="scanlineToggleBtn" class="btn btn-solid" style="padding:5px 12px;font-size:11px;">ON</button>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">Hologram Micro-Scanlines</div><div class="micro">Subtle glass-canopy texture overlay</div></div>
+              <button id="scanlineBtn" class="fbtn fbtn-primary" style="padding:4px 12px;font-size:10px;">ON</button>
             </div>
 
-            <div class="toggle-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-              <div class="row">
-                <span style="font-size:13px;font-weight:700;">HDMI Backlight / Dimmer</span>
-                <span id="brightVal" class="mono" style="color:var(--accent);">90%</span>
-              </div>
-              <input id="brightSlider" type="range" min="20" max="100" value="90" />
+            <div class="hud-row" style="flex-direction:column;align-items:stretch;gap:5px;">
+              <div class="row"><span style="font-size:12.5px;font-weight:700;">Canopy Brightness / Night Dimmer</span><span id="brightVal" class="mono" style="font-size:11px;color:var(--accent);">95%</span></div>
+              <input id="brightSlider" type="range" min="25" max="100" value="95" />
             </div>
 
-            <div class="sec-title" style="margin-top:6px;"><span class="tag">W447 HW</span><span>VITO GPIO &amp; ADAPTERS</span></div>
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">Reverse Gear Trigger Pin</div>
-                <div class="label-micro">12V reverse light via optocoupler → Pi GPIO</div>
-              </div>
-              <span class="mono" style="color:var(--accent);font-weight:700;">GPIO 17</span>
+            <div class="sec-title" style="font-size:12px;margin-top:4px;"><span class="pill-tag">VOICE AI</span><span>PI 3B+ OFFLINE SPEECH PIPELINE</span></div>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">Wake Word Engine</div><div class="micro">openWakeWord ONNX ("Hey Vito" · ~5% CPU)</div></div>
+              <span class="mono" style="font-size:11px;color:var(--ok);">ARMED</span>
             </div>
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">OBD-II Interface Priority</div>
-                <div class="label-micro">Vgate vLinker FS (/dev/ttyUSB0) → iCar Pro BT</div>
-              </div>
-              <span class="mono" style="color:var(--ok);font-weight:700;">AUTO USB/BT</span>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">Offline STT + Pixel 11 Nav Bridge</div><div class="micro">Vosk Streaming → adb google.navigation:q=</div></div>
+              <span class="mono" style="font-size:11px;color:var(--accent);">0.3S LATENCY</span>
             </div>
           </div>
 
-          <!-- Right: 60 GB SSD Dual-Partition + RAM Overlay Architecture -->
-          <div class="cyber-panel pad stack">
-            <div class="sec-head" style="margin-bottom:0;">
-              <div class="sec-title"><span class="tag">STORAGE</span><span>60GB SSD + RAM OVERLAYFS</span></div>
-              <span class="mono" style="font-size:11px;color:var(--ok);">IGNITION-CUT PROOF</span>
+          <!-- Right: 60GB SSD Vault + Vito Hardware -->
+          <div class="hud-panel pad stack">
+            <div class="sec-bar">
+              <div class="sec-title"><span class="pill-tag">VAULT</span><span>60GB SSD + RAM OVERLAY + W447 HW</span></div>
+              <span class="mono" style="font-size:10.5px;color:var(--ok);">POWER-CUT PROOF</span>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">/dev/sda1 · CARCAM_ROOT (14 GB)</div>
-                <div class="label-micro">Cloned from SD card · Mounted RO + 128 MB tmpfs RAM</div>
-              </div>
-              <span class="mono" style="color:var(--ok);">RO + RAM</span>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">/dev/sda1 · CARCAM_ROOT (14 GB)</div><div class="micro">Auto-cloned OS · Read-Only + 128 MB RAM tmpfs</div></div>
+              <span class="mono" style="font-size:11px;color:var(--ok);">RO + RAM</span>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">/dev/sda2 · CARCAM_MEDIA (~46 GB)</div>
-                <div class="label-micro">Local FLAC/MP3 Music Library at /media/ssd</div>
-              </div>
-              <button id="sysSsdRwBtn" class="btn" style="padding:5px 10px;font-size:10px;">MOUNT: RO</button>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">/dev/sda2 · CARCAM_MEDIA (~46 GB)</div><div class="micro">Local FLAC/MP3 Music Drive at /media/ssd</div></div>
+              <button id="sysSsdRwBtn" class="fbtn" style="padding:4px 10px;font-size:10px;">MOUNT: RO</button>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">SD Card Master Provisioner</div>
-                <div class="label-micro">Auto-clones blank / CARCAM_NEW SSDs (5s countdown)</div>
-              </div>
-              <span class="mono" style="color:var(--accent);">STANDBY</span>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">Reverse Gear Trigger Pin</div><div class="micro">12V reverse lamp via optocoupler → Pi GPIO</div></div>
+              <span class="mono" style="font-size:11px;color:var(--accent);">GPIO 17</span>
             </div>
 
-            <div class="toggle-row">
-              <div>
-                <div style="font-size:13px;font-weight:700;">Maintenance Write Bypass</div>
-                <div class="label-micro">Append carcam.rw=1 in /boot/firmware/cmdline.txt</div>
-              </div>
-              <span class="mono" style="color:var(--muted);">CMDLINE</span>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">OBD-II Adapter Link</div><div class="micro">Vgate vLinker FS (/dev/ttyUSB0) → iCar Pro BT</div></div>
+              <span class="mono" style="font-size:11px;color:var(--ok);">AUTO USB/BT</span>
             </div>
 
-            <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-              <span class="mono" style="font-size:11px;color:var(--muted);">SSH: pi@10.0.0.144 // PORT 8080</span>
-              <span class="mono" style="font-size:11px;color:var(--accent);">GITHUB: SHENTHARO/CARREVERSECAM</span>
+            <div class="hud-row">
+              <div><div style="font-size:12.5px;font-weight:700;">SD Card Auto-Provisioner</div><div class="micro">Formats blank / CARCAM_NEW SSDs (5s countdown)</div></div>
+              <span class="mono" style="font-size:11px;color:var(--accent);">STANDBY</span>
+            </div>
+
+            <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono" style="font-size:10.5px;color:var(--muted);">SSH: pi@10.0.0.144 // PORT 8080</span>
+              <span class="mono" style="font-size:10.5px;color:var(--accent);">SHENTHARO/CARREVERSECAM</span>
             </div>
           </div>
         </section>
@@ -1106,14 +1073,14 @@
     };
 
     let apiLive = false;
-    let activeTab = 'home';
-    let mirrorOn = true, guidesOn = true, nightVis = false, steerAngle = -12, frame = 0;
+    let activeTab = 'cockpit';
+    let mirrorOn = true, guidesOn = true, nightVis = false, steerAngle = -14, frame = 0, headingDeg = 312;
 
     let state = {
       reverse_active: false,
       night_mode: true,
       android_auto: { running: false, binary_ready: false },
-      settings: { theme: 'cyan', scanlines: true, brightness: 90, aa_resolution: '720p', aa_dpi: 140, aa_mic: 'phone', aa_lhd: true, aa_audio_fade: 25 },
+      settings: { theme: 'cyan', scanlines: true, brightness: 95, aa_resolution: '720p', aa_dpi: 140, aa_mic: 'phone', aa_lhd: true, aa_audio_fade: 25 },
       audio: {
         source: 'ssd',
         playing: true,
@@ -1125,13 +1092,13 @@
         eq_bands: [4, 2, -1, 3, 4],
         current_index: 0,
         tracks: [
-          { id: 0, title: 'Midnight Autobahn (Nightcall Mix)', artist: '60GB SSD · Synthwave Vault', ext: 'FLAC' },
+          { id: 0, title: 'Midnight Autobahn (Demo)', artist: '60GB SSD · Synthwave Vault', ext: 'FLAC' },
           { id: 1, title: 'Neon Rain on W447 Glass', artist: '60GB SSD · Cyber Cruiser', ext: 'FLAC' },
           { id: 2, title: 'Turbo Diesel Horizon', artist: '60GB SSD · Outrun FM', ext: 'MP3' },
           { id: 3, title: 'Sub-Zero Tunnel Run', artist: '60GB SSD · Darkwave Drive', ext: 'OGG' },
           { id: 4, title: 'Night City Overdrive', artist: '60GB SSD · Lossless Archive', ext: 'FLAC' }
         ],
-        ssd: { total_gb: 55.9, used_gb: 12.4, free_gb: 43.5, mount_mode: 'ro', track_count: 5 },
+        ssd: { total_gb: 46.0, used_gb: 12.4, free_gb: 33.6, mount_mode: 'ro', track_count: 5 },
         bluetooth: {
           car_name: 'MB Bluetooth (2016 Vito)',
           car_connected: true,
@@ -1143,41 +1110,25 @@
           ]
         }
       },
-      obd: { speed_kmh: 68.0, speed_mph: 42.3, rpm: 1840, coolant_c: 89.0, battery_v: 14.2, engine_load: 34.0, intake_kpa: 134.0, fuel_level: 76.0, dtcs: [], port: 'VGATE VLINKER FS USB / ICAR PRO BT (SIM)' }
+      obd: { speed_kmh: 74.0, speed_mph: 46.0, rpm: 2050, coolant_c: 89.0, battery_v: 14.2, engine_load: 36.0, intake_kpa: 146.0, fuel_level: 76.0, dtcs: [], port: 'VGATE VLINKER FS USB / ICAR PRO BT (SIM)' }
     };
 
-    function getAccent() {
-      return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00f0ff';
-    }
-    function getAccent2() {
-      return getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim() || '#ff2a85';
-    }
+    const getAccent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#00e8ff';
+    const getAccent2 = () => getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim() || '#ff2476';
+    const getAccentRgb = () => getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '0, 232, 255';
 
     async function apiPost(url, payload = {}) {
       if (!apiLive) return;
       try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          state = await res.json();
-          renderAll();
-        }
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (res.ok) { state = await res.json(); renderAll(); }
       } catch (_) {}
     }
 
     async function pollBackend() {
       try {
         const res = await fetch('/api/state', { cache: 'no-store' });
-        if (res.ok) {
-          apiLive = true;
-          const next = await res.json();
-          // Preserve local theme selection if user just toggled
-          state = next;
-          renderAll();
-        }
+        if (res.ok) { apiLive = true; state = await res.json(); renderAll(); }
       } catch (_) { apiLive = false; }
     }
 
@@ -1193,186 +1144,169 @@
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const el = document.getElementById('view-' + tab);
       if (el) el.classList.add('active');
-      document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'player') drawEqCurve();
-      if (tab === 'obd') { drawArcGauge('speedGaugeCanvas', state.obd.speed_kmh, 220, 'KM/H', getAccent()); drawArcGauge('rpmGaugeCanvas', state.obd.rpm, 5000, 'RPM', getAccent2()); }
+      document.querySelectorAll('.rail-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('railGear').textContent = tab === 'optics' ? 'REVERSE' : 'DRIVE';
+      document.getElementById('railGear').style.color = tab === 'optics' ? 'var(--danger)' : 'var(--ok)';
+      if (tab === 'sonic') drawEqCurve();
     }
 
-    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('.rail-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.querySelectorAll('.goto-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
-    document.getElementById('quickReverseBtn').addEventListener('click', () => switchTab(activeTab === 'camera' ? 'home' : 'camera'));
+    document.getElementById('quickRevBtn').addEventListener('click', () => switchTab(activeTab === 'optics' ? 'cockpit' : 'optics'));
 
-    // Allow URL hash deep-linking (e.g. #player, #obd, #camera, #aa, #settings)
     if (window.location.hash) {
       const h = window.location.hash.replace('#', '');
       if (document.getElementById('view-' + h)) switchTab(h);
     }
 
-    function applyVisualSettings() {
+    function applyTheme() {
       const s = state.settings || {};
       document.documentElement.setAttribute('data-accent', s.theme || 'cyan');
       document.body.classList.toggle('scanlines', s.scanlines !== false);
-      document.body.style.filter = `brightness(${(s.brightness || 90) / 100})`;
+      document.body.style.filter = `brightness(${(s.brightness || 95) / 100})`;
     }
 
     function renderAll() {
-      applyVisualSettings();
-      const a = state.audio;
-      const o = state.obd;
-      const bt = a.bluetooth;
-      const s = state.settings || {};
+      applyTheme();
+      const a = state.audio, o = state.obd, bt = a.bluetooth, s = state.settings || {};
       const isSsd = a.source === 'ssd';
 
-      // Header
-      document.getElementById('headerBtText').textContent = bt.car_connected ? 'MB BT: VITO A2DP' : 'MB BT: OFFLINE';
+      document.getElementById('headerBtText').textContent = bt.car_connected ? 'MB BT: VITO' : 'MB BT: OFF';
       document.getElementById('btDot').className = 'dot ' + (bt.car_connected ? 'dot-ok' : 'dot-warn');
-      document.getElementById('headerSrcText').textContent = isSsd ? 'SRC: 60GB SSD' : 'SRC: PIXEL 11';
 
-      // Source tabs
-      ['homeSrcSsd', 'playerSrcSsd'].forEach(id => document.getElementById(id).classList.toggle('active', isSsd));
-      ['homeSrcPhone', 'playerSrcPhone'].forEach(id => document.getElementById(id).classList.toggle('active', !isSsd));
+      ['cSrcSsd', 'sSrcSsd'].forEach(id => document.getElementById(id).classList.toggle('active', isSsd));
+      ['cSrcPhone', 'sSrcPhone'].forEach(id => document.getElementById(id).classList.toggle('active', !isSsd));
 
-      // Now Playing
-      const cur = a.tracks[a.current_index] || { title: 'NO AUDIO FILES', artist: '/media/ssd/Music', ext: 'SSD' };
-      document.getElementById('homeTrackTitle').textContent = isSsd ? cur.title : 'Pixel 11 Live Stream';
-      document.getElementById('homeTrackSub').textContent = isSsd ? `${cur.artist} → ${bt.car_name}` : `Android Auto / Phone BT → ${bt.car_name}`;
-      document.getElementById('homeCodecTag').textContent = isSsd ? `${cur.ext} · 48kHz` : 'LDAC / AAC';
-      document.getElementById('homePlayBtn').textContent = a.playing ? '⏸' : '▶';
-      document.getElementById('homeVolBadge').textContent = (a.ducked ? 'DUCKED -12dB' : `${a.music_volume}%`) + ` // ${a.eq_preset.replace('_', ' ').toUpperCase()}`;
+      const cur = a.tracks[a.current_index] || { title: 'NO TRACKS', artist: '/media/ssd/Music', ext: 'SSD' };
+      document.getElementById('cTrackTitle').textContent = isSsd ? cur.title : 'Pixel 11 Live Stream';
+      document.getElementById('cTrackArtist').textContent = isSsd ? `${cur.artist} → ${bt.car_name}` : `Android Auto / Phone BT → ${bt.car_name}`;
+      document.getElementById('cCodec').textContent = isSsd ? `${cur.ext} · 48kHz` : 'LDAC / AAC';
+      document.getElementById('cPlayBtn').textContent = a.playing ? '⏸' : '▶';
+      document.getElementById('cAudioMeta').textContent = (a.ducked ? 'DUCKED -12dB' : `${a.music_volume}%`) + ` · ${a.eq_preset.replace('_', ' ').toUpperCase()} EQ`;
 
-      // SSD stats
       const ssd = a.ssd;
       const pct = ssd.total_gb > 0 ? Math.min(100, Math.round((ssd.used_gb / ssd.total_gb) * 100)) : 0;
       document.getElementById('ssdBarFill').style.width = pct + '%';
-      document.getElementById('ssdCapText').textContent = `${ssd.used_gb} GB USED / ${ssd.total_gb} GB TOTAL`;
-      document.getElementById('ssdModeText').textContent = ssd.mount_mode === 'ro' ? 'READ-ONLY // POWER-CUT SAFE' : 'READ-WRITE // SYNC MODE';
-      document.getElementById('ssdModeText').style.color = ssd.mount_mode === 'ro' ? 'var(--ok)' : 'var(--warn)';
-      document.getElementById('homeSsdFree').textContent = `${ssd.free_gb} GB FREE`;
-      document.getElementById('homeSsdBadge').textContent = ssd.mount_mode === 'ro' ? 'RO SAFE' : 'RW SYNC';
+      document.getElementById('ssdCapText').textContent = `${ssd.used_gb} GB USED / ${ssd.total_gb} GB MEDIA PARTITION`;
+      document.getElementById('ssdModeText').textContent = ssd.mount_mode === 'ro' ? 'RO // POWER-CUT SAFE' : 'RW // SYNC MODE';
+      document.getElementById('ssdModeText').style.color = ssd.mount_mode === 'ro' ? 'var(--ok)' : 'var(--amber)';
+      document.getElementById('cSsdFree').textContent = `${ssd.free_gb} GB FREE`;
+      document.getElementById('cSsdTag').textContent = ssd.mount_mode === 'ro' ? 'RO SAFE' : 'RW SYNC';
       document.getElementById('toggleSsdRwBtn').textContent = ssd.mount_mode === 'rw' ? 'LOCK RO' : 'UNLOCK RW';
       document.getElementById('sysSsdRwBtn').textContent = 'MOUNT: ' + ssd.mount_mode.toUpperCase();
       document.getElementById('shuffleBtn').textContent = 'SHUFFLE: ' + (a.shuffle ? 'ON' : 'OFF');
 
-      // BT Devices
       document.getElementById('btConnectBtn').textContent = bt.car_connected ? 'CONNECTED' : 'RECONNECT';
       document.getElementById('btDeviceList').innerHTML = bt.devices.map(d => `
-        <div class="toggle-row">
+        <div class="hud-row">
           <div>
-            <div style="font-size:13px;font-weight:700;">${d.name}</div>
-            <div class="label-micro">${d.mac} · ${d.role === 'car_sink' ? 'VITO SPEAKERS (A2DP SINK)' : 'PHONE SOURCE'}</div>
+            <div style="font-size:12.5px;font-weight:700;">${d.name}</div>
+            <div class="micro">${d.mac} · ${d.role === 'car_sink' ? 'VITO SPEAKERS (A2DP SINK)' : 'PHONE SOURCE'}</div>
           </div>
-          <span class="mono" style="font-size:11px;font-weight:700;color:${d.connected ? 'var(--ok)' : 'var(--muted)'};">${d.connected ? '● ACTIVE' : 'PAIRED'}</span>
+          <span class="mono" style="font-size:10.5px;font-weight:700;color:${d.connected ? 'var(--ok)' : 'var(--muted)'};">${d.connected ? '● ACTIVE' : 'PAIRED'}</span>
         </div>
       `).join('');
 
-      // Volumes
       document.getElementById('musicVolSlider').value = a.music_volume;
-      document.getElementById('musicVolLabel').textContent = a.music_volume + '%';
+      document.getElementById('musicVolVal').textContent = a.music_volume + '%';
       document.getElementById('navVolSlider').value = a.nav_volume;
-      document.getElementById('navVolLabel').textContent = a.nav_volume + '%';
+      document.getElementById('navVolVal').textContent = a.nav_volume + '%';
 
-      // EQ Presets & Sliders
       document.querySelectorAll('.eq-preset').forEach(b => {
         const on = b.dataset.eq === a.eq_preset;
-        b.className = 'eq-preset btn ' + (on ? 'btn-solid' : 'btn-muted');
-        b.style.padding = '4px 8px'; b.style.fontSize = '10px';
+        b.className = 'eq-preset fbtn ' + (on ? 'fbtn-primary' : 'fbtn-ghost');
+        b.style.padding = '3px 7px'; b.style.fontSize = '9.5px';
       });
       document.getElementById('eqSliders').innerHTML = a.eq_bands.map((v, i) => `
-        <div class="eq-col">
+        <div class="eq-cell">
           <span style="color:var(--accent);font-weight:700;">${v > 0 ? '+' : ''}${v}dB</span>
-          <input data-band="${i}" class="eq-band-input" type="range" min="-12" max="12" value="${v}" />
+          <input data-band="${i}" class="eq-b" type="range" min="-12" max="12" value="${v}" />
           <span style="color:var(--muted);">${EQ_LABELS[i]}</span>
         </div>
       `).join('');
-      document.querySelectorAll('.eq-band-input').forEach(inp => {
-        inp.addEventListener('input', () => {
-          const bands = [...state.audio.eq_bands];
-          bands[Number(inp.dataset.band)] = Number(inp.value);
-          state.audio.eq_bands = bands;
-          state.audio.eq_preset = 'custom';
-          drawEqCurve();
-          apiPost('/api/audio/eq', { bands });
-        });
-      });
+      document.querySelectorAll('.eq-b').forEach(el => el.addEventListener('input', () => {
+        const bands = [...state.audio.eq_bands];
+        bands[Number(el.dataset.band)] = Number(el.value);
+        state.audio.eq_bands = bands; state.audio.eq_preset = 'custom';
+        drawEqCurve(); apiPost('/api/audio/eq', { bands });
+      }));
 
-      // Track list
       const q = (document.getElementById('trackSearch').value || '').toLowerCase();
-      const filtered = a.tracks.filter(t => (t.title + ' ' + t.artist).toLowerCase().includes(q));
-      document.getElementById('trackList').innerHTML = filtered.map(tr => `
-        <button data-idx="${tr.id}" class="track-item ${tr.id === a.current_index && isSsd ? 'active' : ''}">
-          <div style="min-width:0;">
-            <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tr.title}</div>
-            <div class="label-micro" style="margin-top:2px;">${tr.artist}</div>
-          </div>
-          <span class="mono" style="font-size:10px;color:var(--accent);border:1px solid var(--border-strong);padding:2px 6px;">${tr.ext}</span>
-        </button>
-      `).join('');
-      document.querySelectorAll('.track-item').forEach(el => {
-        el.addEventListener('click', () => {
-          const idx = Number(el.dataset.idx);
-          state.audio.source = 'ssd'; state.audio.current_index = idx; state.audio.playing = true;
-          apiPost('/api/audio/play', { index: idx });
-          renderAll();
-        });
-      });
+      document.getElementById('trackList').innerHTML = a.tracks
+        .filter(t => (t.title + ' ' + t.artist).toLowerCase().includes(q))
+        .map(tr => `
+          <button data-idx="${tr.id}" class="track-btn ${tr.id === a.current_index && isSsd ? 'active' : ''}">
+            <div style="min-width:0;">
+              <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tr.title}</div>
+              <div class="micro" style="margin-top:2px;">${tr.artist}</div>
+            </div>
+            <span class="pill-tag">${tr.ext}</span>
+          </button>
+        `).join('');
+      document.querySelectorAll('.track-btn').forEach(el => el.addEventListener('click', () => {
+        const idx = Number(el.dataset.idx);
+        state.audio.source = 'ssd'; state.audio.current_index = idx; state.audio.playing = true;
+        apiPost('/api/audio/play', { index: idx }); renderAll();
+      }));
 
-      // OBD numbers
-      document.getElementById('dockSpeed').textContent = Math.round(o.speed_kmh);
-      document.getElementById('homeSpeed').textContent = Math.round(o.speed_kmh);
-      document.getElementById('homeRpm').textContent = o.rpm;
-      document.getElementById('homeCoolant').textContent = Math.round(o.coolant_c) + '°C';
-      document.getElementById('homeVolt').textContent = o.battery_v + 'V';
+      // OBD values
+      const spd = Math.round(o.speed_kmh);
+      document.getElementById('railSpeed').textContent = spd;
+      document.getElementById('cSpeed').textContent = spd;
+      document.getElementById('cRpm').textContent = o.rpm;
+      document.getElementById('cCoolant').textContent = Math.round(o.coolant_c) + '°C';
+      document.getElementById('cVolt').textContent = o.battery_v + 'V';
+      document.getElementById('cBoost').textContent = Math.round(o.intake_kpa);
       document.getElementById('obdCoolant').textContent = o.coolant_c;
       document.getElementById('obdVolt').textContent = o.battery_v;
       document.getElementById('obdLoad').textContent = Math.round(o.engine_load);
       document.getElementById('obdBoost').textContent = Math.round(o.intake_kpa);
       document.getElementById('obdFuel').textContent = Math.round(o.fuel_level);
       document.getElementById('obdMph').textContent = o.speed_mph;
-      document.getElementById('obdAdapterLine').textContent = `ADAPTER: ${o.port}`;
+      document.getElementById('obdAdapterLine').textContent = `LINK: ${o.port}`;
       document.getElementById('dtcTerminal').textContent = (o.dtcs && o.dtcs.length)
-        ? o.dtcs.map(d => `[FAULT] ${d.code}: ${d.desc}`).join('\n')
+        ? o.dtcs.map(d => `[FAULT] ${d.code}: ${d.desc}`).join(' | ')
         : '[OK] ZERO ACTIVE DIAGNOSTIC TROUBLE CODES (DTC) ON VITO W447 CAN-HS BUS.';
 
-      // AA & Settings UI states
-      document.getElementById('aaToggleBtn').textContent = state.android_auto.running ? 'STOP ANDROID AUTO' : 'START ANDROID AUTO';
-      document.getElementById('aaNightBtn').textContent = 'NIGHT MODE: ' + (state.night_mode ? 'ON' : 'OFF');
+      // Config & AA controls
+      document.getElementById('aaToggleBtn').textContent = state.android_auto.running ? 'STOP ANDROID AUTO' : 'LAUNCH GOOGLE MAPS (AA)';
+      document.getElementById('aaNightBtn').textContent = 'NIGHT: ' + (state.night_mode ? 'ON' : 'OFF');
       document.getElementById('aaDpiSlider').value = s.aa_dpi || 140;
       document.getElementById('aaDpiVal').textContent = (s.aa_dpi || 140) + ' DPI';
-      document.getElementById('aaLhdBtn').textContent = (s.aa_lhd !== false) ? 'LHD (LEFT)' : 'RHD (RIGHT)';
+      document.getElementById('aaLhdBtn').textContent = (s.aa_lhd !== false) ? 'LHD' : 'RHD';
       document.getElementById('aaFadeSlider').value = s.aa_audio_fade ?? 25;
       document.getElementById('aaFadeVal').textContent = `${s.aa_audio_fade ?? 25}%`;
-      document.getElementById('scanlineToggleBtn').textContent = s.scanlines !== false ? 'ON' : 'OFF';
-      document.getElementById('brightSlider').value = s.brightness || 90;
-      document.getElementById('brightVal').textContent = (s.brightness || 90) + '%';
+      document.getElementById('scanlineBtn').textContent = s.scanlines !== false ? 'ON' : 'OFF';
+      document.getElementById('brightSlider').value = s.brightness || 95;
+      document.getElementById('brightVal').textContent = (s.brightness || 95) + '%';
 
       document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === (s.theme || 'cyan')));
       document.querySelectorAll('.res-btn').forEach(b => {
         const on = b.dataset.res === (s.aa_resolution || '720p');
-        b.className = 'res-btn btn ' + (on ? 'btn-solid' : 'btn-muted');
-        b.style.padding = '4px 8px'; b.style.fontSize = '10px';
+        b.className = 'res-btn fbtn ' + (on ? 'fbtn-primary' : 'fbtn-ghost');
+        b.style.padding = '4px 7px'; b.style.fontSize = '10px';
       });
       document.querySelectorAll('.mic-btn').forEach(b => {
         const on = b.dataset.mic === (s.aa_mic || 'phone');
-        b.className = 'mic-btn btn ' + (on ? 'btn-solid' : 'btn-muted');
-        b.style.padding = '4px 8px'; b.style.fontSize = '10px';
+        b.className = 'mic-btn fbtn ' + (on ? 'fbtn-primary' : 'fbtn-ghost');
+        b.style.padding = '4px 7px'; b.style.fontSize = '10px';
       });
-
-      if (activeTab === 'player') drawEqCurve();
+      if (activeTab === 'sonic') drawEqCurve();
     }
 
-    // Event bindings
+    // Bindings
     const setSrc = src => { state.audio.source = src; apiPost('/api/audio/source', { source: src }); renderAll(); };
-    document.getElementById('homeSrcSsd').addEventListener('click', () => setSrc('ssd'));
-    document.getElementById('playerSrcSsd').addEventListener('click', () => setSrc('ssd'));
-    document.getElementById('homeSrcPhone').addEventListener('click', () => setSrc('phone'));
-    document.getElementById('playerSrcPhone').addEventListener('click', () => setSrc('phone'));
-    document.getElementById('homePlayBtn').addEventListener('click', () => { state.audio.playing = !state.audio.playing; apiPost('/api/audio/play', {}); renderAll(); });
-    document.getElementById('homeNextBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + 1) % state.audio.tracks.length; apiPost('/api/audio/next', {}); renderAll(); });
-    document.getElementById('homePrevBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + state.audio.tracks.length - 1) % state.audio.tracks.length; apiPost('/api/audio/prev', {}); renderAll(); });
+    document.getElementById('cSrcSsd').addEventListener('click', () => setSrc('ssd'));
+    document.getElementById('sSrcSsd').addEventListener('click', () => setSrc('ssd'));
+    document.getElementById('cSrcPhone').addEventListener('click', () => setSrc('phone'));
+    document.getElementById('sSrcPhone').addEventListener('click', () => setSrc('phone'));
+    document.getElementById('cPlayBtn').addEventListener('click', () => { state.audio.playing = !state.audio.playing; apiPost('/api/audio/play', {}); renderAll(); });
+    document.getElementById('cNextBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + 1) % state.audio.tracks.length; apiPost('/api/audio/next', {}); renderAll(); });
+    document.getElementById('cPrevBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + state.audio.tracks.length - 1) % state.audio.tracks.length; apiPost('/api/audio/prev', {}); renderAll(); });
     document.getElementById('trackSearch').addEventListener('input', renderAll);
     document.getElementById('shuffleBtn').addEventListener('click', () => { state.audio.shuffle = !state.audio.shuffle; apiPost('/api/audio/shuffle', { shuffle: state.audio.shuffle }); renderAll(); });
-    document.getElementById('musicVolSlider').addEventListener('input', e => { state.audio.music_volume = Number(e.target.value); document.getElementById('musicVolLabel').textContent = state.audio.music_volume + '%'; apiPost('/api/audio/volume', { music: state.audio.music_volume }); });
-    document.getElementById('navVolSlider').addEventListener('input', e => { state.audio.nav_volume = Number(e.target.value); document.getElementById('navVolLabel').textContent = state.audio.nav_volume + '%'; apiPost('/api/audio/volume', { nav: state.audio.nav_volume }); });
+    document.getElementById('musicVolSlider').addEventListener('input', e => { state.audio.music_volume = Number(e.target.value); document.getElementById('musicVolVal').textContent = state.audio.music_volume + '%'; apiPost('/api/audio/volume', { music: state.audio.music_volume }); });
+    document.getElementById('navVolSlider').addEventListener('input', e => { state.audio.nav_volume = Number(e.target.value); document.getElementById('navVolVal').textContent = state.audio.nav_volume + '%'; apiPost('/api/audio/volume', { nav: state.audio.nav_volume }); });
     document.querySelectorAll('.eq-preset').forEach(b => b.addEventListener('click', () => { const p = b.dataset.eq; state.audio.eq_preset = p; state.audio.eq_bands = [...EQ_PRESETS[p]]; apiPost('/api/audio/eq', { preset: p }); renderAll(); }));
 
     const toggleSsd = () => { const rw = state.audio.ssd.mount_mode !== 'rw'; state.audio.ssd.mount_mode = rw ? 'rw' : 'ro'; apiPost('/api/ssd/mode', { rw }); renderAll(); };
@@ -1384,15 +1318,45 @@
     document.getElementById('btConnectBtn').addEventListener('click', toggleBt);
     document.getElementById('headerBtBtn').addEventListener('click', toggleBt);
 
-    document.getElementById('duckTriggerBtn').addEventListener('click', () => {
-      const b = document.getElementById('duckBanner');
-      b.classList.add('show'); state.audio.ducked = true; apiPost('/api/audio/duck', { duration: 3.2 }); renderAll();
-      setTimeout(() => { b.classList.remove('show'); state.audio.ducked = false; renderAll(); }, 3200);
-    });
+    let alertTimer = null;
+    function showHudAlert(title, sub, icon = '◎') {
+      const box = document.getElementById('hudAlert');
+      document.getElementById('alertIcon').textContent = icon;
+      document.getElementById('alertTitle').textContent = title;
+      document.getElementById('alertSub').textContent = sub;
+      box.classList.add('show');
+      state.audio.ducked = true;
+      apiPost('/api/audio/duck', { duration: 3.4 });
+      renderAll();
+      clearTimeout(alertTimer);
+      alertTimer = setTimeout(() => {
+        box.classList.remove('show');
+        document.getElementById('voiceAiBtn').classList.remove('listening');
+        state.audio.ducked = false;
+        renderAll();
+      }, 3400);
+    }
+
+    const triggerVoice = () => {
+      document.getElementById('voiceAiBtn').classList.add('listening');
+      showHudAlert(
+        'VOICE AI LOCK // "HEY VITO, NAVIGATE TO HEATHROW TERMINAL 5"',
+        'OPENWAKEWORD + VOSK (0.3s) → PIXEL 11 GOOGLE MAPS INTENT · MUSIC DUCKED -12 dB',
+        '◎'
+      );
+    };
+    document.getElementById('voiceAiBtn').addEventListener('click', triggerVoice);
+    document.getElementById('quickVoiceNavBtn').addEventListener('click', triggerVoice);
+    document.getElementById('gpsVoiceRouteBtn').addEventListener('click', triggerVoice);
+    document.getElementById('duckBtn').addEventListener('click', () => showHudAlert(
+      'IN 300M — TURN RIGHT ONTO A40 WESTWAY',
+      'PIPEWIRE CAR BT DUCKING // 60GB SSD MUSIC -12 dB → GOOGLE MAPS VOICE 100%',
+      '↱'
+    ));
 
     const patchSetting = obj => { Object.assign(state.settings, obj); apiPost('/api/settings', obj); renderAll(); };
     document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', () => patchSetting({ theme: b.dataset.theme })));
-    document.getElementById('scanlineToggleBtn').addEventListener('click', () => patchSetting({ scanlines: !state.settings.scanlines }));
+    document.getElementById('scanlineBtn').addEventListener('click', () => patchSetting({ scanlines: !state.settings.scanlines }));
     document.getElementById('brightSlider').addEventListener('input', e => patchSetting({ brightness: Number(e.target.value) }));
     document.querySelectorAll('.res-btn').forEach(b => b.addEventListener('click', () => patchSetting({ aa_resolution: b.dataset.res })));
     document.querySelectorAll('.mic-btn').forEach(b => b.addEventListener('click', () => patchSetting({ aa_mic: b.dataset.mic })));
@@ -1400,20 +1364,20 @@
     document.getElementById('aaFadeSlider').addEventListener('input', e => patchSetting({ aa_audio_fade: Number(e.target.value) }));
     document.getElementById('aaLhdBtn').addEventListener('click', () => patchSetting({ aa_lhd: !state.settings.aa_lhd }));
 
-    document.getElementById('homeLaunchAaBtn').addEventListener('click', () => { state.android_auto.running = true; apiPost('/api/android-auto', { active: true }); switchTab('aa'); renderAll(); });
+    document.getElementById('cockpitAaBtn').addEventListener('click', () => { state.android_auto.running = true; apiPost('/api/android-auto', { active: true }); switchTab('gps'); renderAll(); });
     document.getElementById('aaToggleBtn').addEventListener('click', () => { state.android_auto.running = !state.android_auto.running; apiPost('/api/android-auto', { active: state.android_auto.running }); renderAll(); });
     document.getElementById('aaNightBtn').addEventListener('click', () => { state.night_mode = !state.night_mode; apiPost('/api/night-mode', { night: state.night_mode }); renderAll(); });
-    document.getElementById('launchFbCamBtn').addEventListener('click', () => { state.reverse_active = !state.reverse_active; apiPost('/api/camera', { active: state.reverse_active }); });
+    document.getElementById('engageFbCamBtn').addEventListener('click', () => { state.reverse_active = !state.reverse_active; apiPost('/api/camera', { active: state.reverse_active }); });
     document.getElementById('scanDtcBtn').addEventListener('click', () => fetch('/api/obd/dtcs').then(() => pollBackend()).catch(() => {}));
     document.getElementById('clearDtcBtn').addEventListener('click', () => { state.obd.dtcs = []; apiPost('/api/obd/clear-dtcs', {}); renderAll(); });
 
     document.getElementById('steerSlider').addEventListener('input', e => { steerAngle = Number(e.target.value); document.getElementById('steerReadout').textContent = (steerAngle > 0 ? '+' : '') + steerAngle + '°'; });
     document.getElementById('toggleMirrorBtn').addEventListener('click', e => { mirrorOn = !mirrorOn; e.target.textContent = 'MIRROR: ' + (mirrorOn ? 'ON' : 'OFF'); });
     document.getElementById('toggleGuidesBtn').addEventListener('click', e => { guidesOn = !guidesOn; e.target.textContent = 'GUIDES: ' + (guidesOn ? 'ON' : 'OFF'); });
-    document.getElementById('toggleNightVisBtn').addEventListener('click', e => { nightVis = !nightVis; e.target.textContent = 'NIGHT BOOST: ' + (nightVis ? 'ON' : 'OFF'); });
+    document.getElementById('toggleNvBtn').addEventListener('click', e => { nightVis = !nightVis; e.target.textContent = 'NVG BOOST: ' + (nightVis ? 'ON' : 'OFF'); });
 
-    /* ================= CANVAS RENDERERS ================= */
-    function prepCanvas(id) {
+    /* ===================== FIGHTER COCKPIT CANVAS ENGINES ===================== */
+    function prep(id) {
       const c = document.getElementById(id);
       if (!c || c.offsetParent === null) return null;
       const dpr = window.devicePixelRatio || 1;
@@ -1425,257 +1389,360 @@
       return { ctx, w, h };
     }
 
-    // 1. Cyber Vector Navigation Map
-    function drawCyberMap() {
-      const p = prepCanvas('homeMapCanvas');
+    // A. Fighter-Jet Top Compass Tape
+    function drawCompass() {
+      const p = prep('compassCanvas');
       if (!p) return;
       const { ctx, w, h } = p;
-      const acc = getAccent(), acc2 = getAccent2();
+      const acc = getAccent(), rgb = getAccentRgb();
+      ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = '#040812';
-      ctx.fillRect(0, 0, w, h);
+      const hdg = (headingDeg + Math.sin(frame * 0.015) * 6 + 360) % 360;
+      const pxPerDeg = 3.2;
+      const centerDeg = hdg;
+      const labels = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
 
-      // Perspective cyber city grid
-      const off = (frame * 1.1) % 44;
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.09)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = off; y < h; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      ctx.strokeStyle = `rgba(${rgb}, 0.35)`;
+      ctx.fillStyle = '#9bb6d9';
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
 
-      // Secondary cross-roads
-      ctx.strokeStyle = 'rgba(30, 52, 92, 0.72)';
-      ctx.lineWidth = 12;
+      for (let d = -50; d <= 50; d += 5) {
+        const deg = (Math.round(centerDeg / 5) * 5 + d + 360) % 360;
+        const x = w / 2 + (deg - centerDeg + (deg - centerDeg < -180 ? 360 : deg - centerDeg > 180 ? -360 : 0)) * pxPerDeg;
+        if (x < 6 || x > w - 6) continue;
+        const major = deg % 15 === 0;
+        ctx.beginPath();
+        ctx.moveTo(x, h - 2);
+        ctx.lineTo(x, h - (major ? 12 : 7));
+        ctx.stroke();
+        if (labels[deg]) {
+          ctx.fillStyle = acc;
+          ctx.fillText(labels[deg], x, 13);
+          ctx.fillStyle = '#9bb6d9';
+        } else if (deg % 30 === 0) {
+          ctx.fillText(String(deg).padStart(3, '0'), x, 13);
+        }
+      }
+
+      // Center fighter caret
+      ctx.fillStyle = acc;
       ctx.beginPath();
-      ctx.moveTo(0, h * 0.66); ctx.lineTo(w, h * 0.66);
-      ctx.moveTo(w * 0.76, 0); ctx.lineTo(w * 0.76, h);
-      ctx.moveTo(w * 0.16, 0); ctx.lineTo(w * 0.16, h);
-      ctx.stroke();
+      ctx.moveTo(w / 2, h - 14); ctx.lineTo(w / 2 - 5, h - 2); ctx.lineTo(w / 2 + 5, h - 2);
+      ctx.closePath(); ctx.fill();
+    }
 
-      // Glowing cyber building blocks
-      ctx.fillStyle = 'rgba(14, 26, 48, 0.85)';
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.22)';
-      ctx.lineWidth = 1;
-      const blocks = [
-        [w * 0.20, 74, 92, 48],
-        [w * 0.50, 175, 118, 62],
-        [w * 0.20, 182, 86, 54],
-        [w * 0.52, 64, 102, 42],
-        [w * 0.80, 165, 84, 66]
-      ];
-      blocks.forEach(([bx, by, bw, bh]) => {
-        ctx.fillRect(bx, by, bw, bh);
-        ctx.strokeRect(bx, by, bw, bh);
-      });
+    // B. 3D PERSPECTIVE SPACE-FIGHTER CYBERPUNK HOLO-GPS
+    function drawHoloGps(canvasId) {
+      const p = prep(canvasId);
+      if (!p) return;
+      const { ctx, w, h } = p;
+      const acc = getAccent(), acc2 = getAccent2(), rgb = getAccentRgb();
+      const hz = h * 0.34;
+      const vx = w * 0.50;
 
-      // Main Highway Corridor
-      const turnY = h * 0.42;
-      ctx.strokeStyle = '#182848';
-      ctx.lineWidth = 30;
-      ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(w * 0.42, h); ctx.lineTo(w * 0.42, turnY); ctx.lineTo(w, turnY); ctx.stroke();
+      // 1. Deep orbital horizon sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, hz);
+      sky.addColorStop(0, '#02050c');
+      sky.addColorStop(0.75, '#071429');
+      sky.addColorStop(1, `rgba(${rgb}, 0.24)`);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, hz);
 
-      // Glowing Neon Route Spline
+      // 2. Ground terrain dark void
+      const gnd = ctx.createLinearGradient(0, hz, 0, h);
+      gnd.addColorStop(0, '#071326');
+      gnd.addColorStop(0.25, '#040a16');
+      gnd.addColorStop(1, '#02050b');
+      ctx.fillStyle = gnd;
+      ctx.fillRect(0, hz, w, h - hz);
+
+      // Glowing horizon line
       ctx.save();
       ctx.strokeStyle = acc;
-      ctx.shadowColor = acc;
-      ctx.shadowBlur = 18;
-      ctx.lineWidth = 7;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(w * 0.42, h * 0.78); ctx.lineTo(w * 0.42, turnY); ctx.lineTo(w * 0.90, turnY); ctx.stroke();
+      ctx.shadowColor = acc; ctx.shadowBlur = 14;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, hz); ctx.lineTo(w, hz); ctx.stroke();
       ctx.restore();
 
-      // Street labels
-      ctx.font = '700 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(238, 247, 255, 0.75)';
-      ctx.fillText('A40 WESTWAY  >>>', w * 0.54, turnY - 18);
-      ctx.fillStyle = acc2;
-      ctx.fillText('W447 GPS LOCK', w * 0.19, h * 0.66 - 10);
+      // 3. 3D Perspective Cyber-Grid (receding longitudinal + scrolling horizontal depth lines)
+      ctx.strokeStyle = `rgba(${rgb}, 0.14)`;
+      ctx.lineWidth = 1;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(vx + i * 22, hz);
+        ctx.lineTo(vx + i * (w * 0.14), h);
+        ctx.stroke();
+      }
+      const zSteps = 12;
+      const scroll = (frame * 0.018) % 1;
+      for (let i = 0; i < zSteps; i++) {
+        const t = Math.pow((i + scroll) / zSteps, 2.15);
+        const y = hz + t * (h - hz);
+        ctx.strokeStyle = `rgba(${rgb}, ${0.06 + t * 0.18})`;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
 
-      // Pulsing Radar Ring + Vehicle Chevron
-      const cx = w * 0.42, cy = h * 0.72;
-      const rPulse = 16 + (frame % 45) * 0.75;
+      // 4. 3D Holographic Wireframe Cyberpunk Skyscrapers flanking the corridor
+      const towers = [
+        { side: -1, lane: 1.5, zBase: 0.18, bh: 44, bw: 26 },
+        { side: -1, lane: 2.3, zBase: 0.42, bh: 68, bw: 36 },
+        { side: -1, lane: 1.7, zBase: 0.70, bh: 54, bw: 44 },
+        { side:  1, lane: 1.6, zBase: 0.24, bh: 58, bw: 28 },
+        { side:  1, lane: 2.2, zBase: 0.52, bh: 74, bw: 40 },
+        { side:  1, lane: 1.8, zBase: 0.78, bh: 48, bw: 46 }
+      ];
+      towers.forEach(tw => {
+        const t = ((tw.zBase + frame * 0.004) % 0.92) + 0.08;
+        const ease = t * t;
+        const yBase = hz + ease * (h - hz);
+        const xCenter = vx + tw.side * (55 + ease * w * 0.24 * tw.lane * 0.55);
+        const bw = tw.bw * (0.35 + ease * 0.95);
+        const bh = tw.bh * (0.35 + ease * 1.15);
+        ctx.fillStyle = `rgba(6, 18, 36, ${0.35 + ease * 0.45})`;
+        ctx.strokeStyle = `rgba(${rgb}, ${0.18 + ease * 0.35})`;
+        ctx.lineWidth = 1;
+        ctx.fillRect(xCenter - bw / 2, yBase - bh, bw, bh);
+        ctx.strokeRect(xCenter - bw / 2, yBase - bh, bw, bh);
+        // Glowing rooftop beacon
+        ctx.fillStyle = tw.side < 0 ? acc : acc2;
+        ctx.fillRect(xCenter - bw / 2, yBase - bh, bw, 2);
+      });
+
+      // 5. 3D Projected Neon Cyberpunk Highway Corridor + Right-Turn Ramp
+      const turnT = 0.36;
+      const turnY = hz + turnT * (h - hz);
+      const roadWBot = w * 0.24;
+      const roadWTop = w * 0.07;
+
+      // Asphalt ribbon
+      ctx.fillStyle = 'rgba(14, 28, 52, 0.82)';
+      ctx.beginPath();
+      ctx.moveTo(vx - roadWBot / 2, h);
+      ctx.lineTo(vx - roadWTop / 2, turnY);
+      ctx.lineTo(w, turnY - 6);
+      ctx.lineTo(w, turnY + 18);
+      ctx.lineTo(vx + roadWTop / 2, turnY + 12);
+      ctx.lineTo(vx + roadWBot / 2, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Glowing Neon Route Spine (with turn onto A40 Westway)
+      ctx.save();
       ctx.strokeStyle = acc;
-      ctx.globalAlpha = Math.max(0.15, 1 - (frame % 45) / 45) * 0.75;
+      ctx.shadowColor = acc; ctx.shadowBlur = 22;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(vx, h * 0.84);
+      ctx.lineTo(vx, turnY + 4);
+      ctx.lineTo(w * 0.86, turnY + 4);
+      ctx.stroke();
+      ctx.restore();
+
+      // Animated holographic forward chevrons along route
+      for (let i = 0; i < 4; i++) {
+        const ct = ((i * 0.25 + frame * 0.014) % 1);
+        const cy = h * 0.80 - ct * (h * 0.80 - (turnY + 14));
+        const cw = 22 - ct * 13;
+        ctx.strokeStyle = `rgba(${rgb}, ${0.9 - ct * 0.6})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(vx - cw, cy + 6); ctx.lineTo(vx, cy - 3); ctx.lineTo(vx + cw, cy + 6);
+        ctx.stroke();
+      }
+
+      // Target Waypoint Lock Pillar on Right Turn
+      const wx = w * 0.84, wy = turnY + 4;
+      ctx.save();
+      ctx.strokeStyle = acc2; ctx.shadowColor = acc2; ctx.shadowBlur = 14; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx, wy - 44); ctx.stroke();
+      ctx.fillStyle = acc2;
+      ctx.beginPath(); ctx.arc(wx, wy - 44, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillText('A40 WESTWAY // 300M', wx - 115, wy - 52);
+      ctx.restore();
+
+      // 6. Space-Fighter HUD Pitch Ladder & Wing Telemetry Brackets
+      const midY = h * 0.50;
+      ctx.strokeStyle = `rgba(${rgb}, 0.28)`;
+      ctx.lineWidth = 1.2;
+      // Left & Right curved fighter canopy arcs
+      ctx.beginPath(); ctx.arc(vx, midY, Math.min(w, h) * 0.36, Math.PI * 0.80, Math.PI * 1.20); ctx.stroke();
+      ctx.beginPath(); ctx.arc(vx, midY, Math.min(w, h) * 0.36, -Math.PI * 0.20, Math.PI * 0.20); ctx.stroke();
+
+      // Left Speed Tick Ladder
+      const spdVal = state.obd.speed_kmh || 74;
+      for (let i = -3; i <= 3; i++) {
+        const ly = midY + i * 18;
+        ctx.beginPath(); ctx.moveTo(18, ly); ctx.lineTo(i === 0 ? 34 : 26, ly); ctx.stroke();
+      }
+      ctx.fillStyle = acc; ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillText(`${Math.round(spdVal)} KMH`, 38, midY + 4);
+
+      // Right RPM Tick Ladder
+      for (let i = -3; i <= 3; i++) {
+        const ly = midY + i * 18;
+        ctx.beginPath(); ctx.moveTo(w - 18, ly); ctx.lineTo(i === 0 ? w - 34 : w - 26, ly); ctx.stroke();
+      }
+      ctx.fillStyle = acc2; ctx.textAlign = 'right';
+      ctx.fillText(`${state.obd.rpm} RPM`, w - 38, midY + 4);
+      ctx.textAlign = 'left';
+
+      // 7. Player Fighter Craft Chevron + Pulsing Holographic Shield Ring
+      const px = vx, py = h * 0.77;
+      const ringR = 18 + (frame % 48) * 0.7;
+      ctx.strokeStyle = `rgba(${rgb}, ${Math.max(0.1, 1 - (frame % 48) / 48) * 0.75})`;
       ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx, cy, rPulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.ellipse(px, py + 4, ringR * 1.35, ringR * 0.55, 0, 0, Math.PI * 2); ctx.stroke();
 
       ctx.save();
       ctx.fillStyle = acc;
-      ctx.shadowColor = acc; ctx.shadowBlur = 16;
+      ctx.shadowColor = acc; ctx.shadowBlur = 18;
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 16); ctx.lineTo(cx + 13, cy + 11); ctx.lineTo(cx, cy + 5); ctx.lineTo(cx - 13, cy + 11);
+      ctx.moveTo(px, py - 18); ctx.lineTo(px + 16, py + 11); ctx.lineTo(px, py + 4); ctx.lineTo(px - 16, py + 11);
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#05070d'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.restore();
-
-      // Destination waypoint beacon
-      ctx.save();
-      ctx.fillStyle = acc2;
-      ctx.shadowColor = acc2; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.arc(w * 0.90, turnY, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#03060c'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.restore();
     }
 
-    // 2. Live Cyberpunk Audio Spectrum Visualizer
+    // C. Holographic Dual-Tone Spectrum Visualizer
     function drawSpectrum() {
-      const p = prepCanvas('specCanvas');
+      const p = prep('cSpecCanvas');
       if (!p) return;
       const { ctx, w, h } = p;
       const acc = getAccent(), acc2 = getAccent2();
+      ctx.fillStyle = '#02050c'; ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = '#040710';
-      ctx.fillRect(0, 0, w, h);
-
-      const bars = 32;
-      const gap = 3;
-      const bw = (w - gap * (bars + 1)) / bars;
+      const n = 34, gap = 3, bw = (w - gap * (n + 1)) / n;
       const active = state.audio.playing;
-      const duckScale = state.audio.ducked ? 0.35 : 1.0;
+      const duck = state.audio.ducked ? 0.32 : 1.0;
 
-      for (let i = 0; i < bars; i++) {
-        const wave = active
-          ? (0.35 + 0.55 * Math.abs(Math.sin(frame * 0.08 + i * 0.42) * Math.cos(frame * 0.04 + i * 0.17)))
-          : 0.08;
-        const bh = Math.max(4, wave * (h - 14) * duckScale);
+      for (let i = 0; i < n; i++) {
+        const amp = active ? (0.30 + 0.60 * Math.abs(Math.sin(frame * 0.08 + i * 0.39) * Math.cos(frame * 0.04 + i * 0.16))) : 0.08;
+        const bh = Math.max(4, amp * (h - 12) * duck);
         const x = gap + i * (bw + gap);
         const grad = ctx.createLinearGradient(0, h, 0, h - bh);
         grad.addColorStop(0, acc);
         grad.addColorStop(1, acc2);
         ctx.fillStyle = grad;
         ctx.fillRect(x, h - bh, bw, bh);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, h - bh - 2, bw, 2);
       }
     }
 
-    // 3. 5-Band EQ Frequency Response Curve
+    // D. 5-Band EQ Curve
     function drawEqCurve() {
-      const p = prepCanvas('eqCurveCanvas');
+      const p = prep('eqCurveCanvas');
       if (!p) return;
       const { ctx, w, h } = p;
-      const acc = getAccent();
-      ctx.fillStyle = '#040710';
-      ctx.fillRect(0, 0, w, h);
-
+      const acc = getAccent(), rgb = getAccentRgb();
+      ctx.fillStyle = '#02050c'; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = 'rgba(255,255,255,0.08)';
       ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
 
-      const bands = state.audio.eq_bands;
-      const pts = bands.map((v, i) => ({
-        x: (w / (bands.length + 1)) * (i + 1),
-        y: h / 2 - (v / 12) * (h * 0.38)
-      }));
+      const bs = state.audio.eq_bands;
+      const pts = bs.map((v, i) => ({ x: (w / (bs.length + 1)) * (i + 1), y: h / 2 - (v / 12) * (h * 0.38) }));
 
       ctx.save();
-      ctx.strokeStyle = acc;
-      ctx.shadowColor = acc; ctx.shadowBlur = 12;
-      ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(0, pts[0].y);
-      for (let i = 0; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.lineTo(w, pts[pts.length - 1].y);
-      ctx.stroke();
+      ctx.moveTo(0, h); ctx.lineTo(0, pts[0].y);
+      pts.forEach(pt => ctx.lineTo(pt.x, pt.y));
+      ctx.lineTo(w, pts[pts.length - 1].y); ctx.lineTo(w, h); ctx.closePath();
+      const fill = ctx.createLinearGradient(0, 0, 0, h);
+      fill.addColorStop(0, `rgba(${rgb}, 0.28)`); fill.addColorStop(1, 'transparent');
+      ctx.fillStyle = fill; ctx.fill();
 
-      pts.forEach(pt => {
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill();
-      });
+      ctx.strokeStyle = acc; ctx.shadowColor = acc; ctx.shadowBlur = 12; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(0, pts[0].y); pts.forEach(pt => ctx.lineTo(pt.x, pt.y)); ctx.lineTo(w, pts[pts.length - 1].y); ctx.stroke();
+      pts.forEach(pt => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2); ctx.fill(); });
       ctx.restore();
     }
 
-    // 4. Vito OBD-II Dual Arc Gauges
+    // E. Fighter Segmented Arc Gauges (OBD-II)
     function drawArcGauge(id, value, maxVal, unit, color) {
-      const p = prepCanvas(id);
+      const p = prep(id);
       if (!p) return;
       const { ctx, w, h } = p;
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w / 2, cy = h * 0.72, r = Math.min(w * 0.36, h * 0.58);
+      const cx = w / 2, cy = h * 0.72, r = Math.min(w * 0.35, h * 0.58);
       const startA = Math.PI * 0.85, endA = Math.PI * 2.15;
       const ratio = Math.max(0, Math.min(1, value / maxVal));
-      const valA = startA + (endA - startA) * ratio;
+      const segments = 28;
 
-      // Track arc
-      ctx.strokeStyle = 'rgba(124, 147, 181, 0.18)';
-      ctx.lineWidth = 14;
-      ctx.lineCap = 'butt';
-      ctx.beginPath(); ctx.arc(cx, cy, r, startA, endA); ctx.stroke();
-
-      // Active neon arc
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.shadowColor = color; ctx.shadowBlur = 16;
-      ctx.lineWidth = 14;
-      ctx.beginPath(); ctx.arc(cx, cy, r, startA, valA); ctx.stroke();
-      ctx.restore();
-
-      // Tick marks
-      for (let i = 0; i <= 10; i++) {
-        const a = startA + (endA - startA) * (i / 10);
-        ctx.strokeStyle = i / 10 <= ratio ? color : 'rgba(124,147,181,0.35)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(a) * (r - 18), cy + Math.sin(a) * (r - 18));
-        ctx.lineTo(cx + Math.cos(a) * (r - 10), cy + Math.sin(a) * (r - 10));
-        ctx.stroke();
+      for (let i = 0; i < segments; i++) {
+        const t0 = i / segments, t1 = (i + 0.72) / segments;
+        const a0 = startA + (endA - startA) * t0;
+        const a1 = startA + (endA - startA) * t1;
+        const lit = t0 <= ratio;
+        ctx.save();
+        ctx.strokeStyle = lit ? color : 'rgba(118, 146, 182, 0.16)';
+        if (lit) { ctx.shadowColor = color; ctx.shadowBlur = 12; }
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.stroke();
+        ctx.restore();
       }
 
-      // Digital readout
-      ctx.fillStyle = '#eef7ff';
+      // Inner radar ring
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, r - 18, startA, endA); ctx.stroke();
+
+      ctx.fillStyle = '#f0f8ff';
       ctx.font = '800 38px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(Math.round(value), cx, cy - 4);
       ctx.fillStyle = color;
-      ctx.font = '700 12px "JetBrains Mono", monospace';
-      ctx.fillText(unit, cx, cy + 18);
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.fillText(unit, cx, cy + 16);
     }
 
-    // 5. Tactical Reverse Camera HUD
-    function drawCyberCam() {
-      const p = prepCanvas('camCanvas');
+    // F. Tactical Reverse Optics HUD (Seamless Bezier Trajectory)
+    function drawOpticsCam() {
+      const p = prep('camCanvas');
       if (!p) return;
       const { ctx, w, h } = p;
-      const acc = getAccent();
+      const acc = getAccent(), rgb = getAccentRgb();
+      const hz = h * 0.33;
 
-      const hz = h * 0.34;
       const sky = ctx.createLinearGradient(0, 0, 0, hz);
-      sky.addColorStop(0, nightVis ? '#021c12' : '#050814');
-      sky.addColorStop(1, nightVis ? '#073b26' : '#131f38');
+      sky.addColorStop(0, nightVis ? '#011910' : '#03060f');
+      sky.addColorStop(1, nightVis ? '#063b25' : '#0d1b34');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, w, hz);
 
       const road = ctx.createLinearGradient(0, hz, 0, h);
-      road.addColorStop(0, nightVis ? '#092a1e' : '#161b26');
-      road.addColorStop(1, nightVis ? '#04140e' : '#0a0d14');
+      road.addColorStop(0, nightVis ? '#08271b' : '#121926');
+      road.addColorStop(1, nightVis ? '#03120c' : '#070a12');
       ctx.fillStyle = road; ctx.fillRect(0, hz, w, h - hz);
 
-      // Perspective parking lot bay lines
-      ctx.strokeStyle = nightVis ? 'rgba(0,255,157,0.12)' : 'rgba(0,240,255,0.08)';
-      ctx.lineWidth = 1.5;
-      for (let i = 0; i < 7; i++) {
-        const y = hz + ((frame * 1.4 + i * 38) % (h - hz));
+      // Perspective sonar range arcs
+      ctx.strokeStyle = nightVis ? 'rgba(0,255,157,0.14)' : `rgba(${rgb}, 0.10)`;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 5; i++) {
+        const y = hz + (h - hz) * (i / 5.5);
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
       // Corner optical reticles
       ctx.strokeStyle = acc; ctx.lineWidth = 2;
-      const m = 18, l = 22;
+      const m = 18, l = 24;
       [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]].forEach(([x, y, dx, dy]) => {
         ctx.beginPath(); ctx.moveTo(x, y + dy * l); ctx.lineTo(x, y); ctx.lineTo(x + dx * l, y); ctx.stroke();
       });
 
-      // Dynamic seamless neon parking guidelines
       if (guidesOn) {
         const bend = (mirrorOn ? 1 : -1) * steerAngle * 4.5;
-        const y0 = h * 0.95, y3 = h * 0.44;
+        const y0 = h * 0.95, y3 = h * 0.42;
         const bez = (t, p0, p1, p2) => (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
 
         const drawRail = (xBot, xTop) => {
           const xMid = (xBot + xTop) / 2 + bend * 0.45;
           const xEnd = xTop + bend;
-          const zones = [[0.0, 0.33, '#ff2a55'], [0.33, 0.67, '#fcee0a'], [0.67, 1.0, '#00ff9d']];
-          zones.forEach(([tA, tB, col]) => {
+          [[0.0, 0.33, '#ff2a55'], [0.33, 0.67, '#ffd000'], [0.67, 1.0, '#00ff9d']].forEach(([tA, tB, col]) => {
             ctx.save();
-            ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12;
+            ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 14;
             ctx.lineWidth = 5; ctx.lineCap = 'round';
             ctx.beginPath();
             for (let s = 0; s <= 12; s++) {
@@ -1692,16 +1759,14 @@
         drawRail(w * 0.18, w * 0.35);
         drawRail(w * 0.82, w * 0.65);
 
-        // Stop bar at t = 0.33 connecting left & right rails cleanly
         const yStop = y0 + (y3 - y0) * 0.33;
         const xlStop = bez(0.33, w * 0.18, (w * 0.18 + w * 0.35) / 2 + bend * 0.45, w * 0.35 + bend);
         const xrStop = bez(0.33, w * 0.82, (w * 0.82 + w * 0.65) / 2 + bend * 0.45, w * 0.65 + bend);
         ctx.save();
-        ctx.strokeStyle = '#ff2a55'; ctx.shadowColor = '#ff2a55'; ctx.shadowBlur = 10; ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#ff2a55'; ctx.shadowColor = '#ff2a55'; ctx.shadowBlur = 12; ctx.lineWidth = 3.5;
         ctx.beginPath(); ctx.moveTo(xlStop, yStop); ctx.lineTo(xrStop, yStop); ctx.stroke();
         ctx.restore();
 
-        // Centerline dashed cyber-spine
         ctx.setLineDash([8, 10]);
         ctx.strokeStyle = acc; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(w * 0.5, y0); ctx.quadraticCurveTo(w * 0.5 + bend * 0.45, (y0 + y3) / 2, w * 0.5 + bend, y3); ctx.stroke();
@@ -1711,12 +1776,14 @@
 
     function animate() {
       frame++;
-      if (activeTab === 'home') { drawCyberMap(); drawSpectrum(); }
+      drawCompass();
+      if (activeTab === 'cockpit') { drawHoloGps('cockpitHoloGps'); drawSpectrum(); }
+      if (activeTab === 'gps') drawHoloGps('fullHoloGps');
       if (activeTab === 'obd') {
         drawArcGauge('speedGaugeCanvas', state.obd.speed_kmh, 220, 'KM/H', getAccent());
         drawArcGauge('rpmGaugeCanvas', state.obd.rpm, 5000, 'RPM', getAccent2());
       }
-      if (activeTab === 'camera') drawCyberCam();
+      if (activeTab === 'optics') drawOpticsCam();
       requestAnimationFrame(animate);
     }
 
