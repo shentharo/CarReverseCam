@@ -1663,33 +1663,48 @@
         ctx.beginPath(); ctx.moveTo(x, y + dy * l); ctx.lineTo(x, y); ctx.lineTo(x + dx * l, y); ctx.stroke();
       });
 
-      // Dynamic neon parking guidelines
+      // Dynamic seamless neon parking guidelines
       if (guidesOn) {
         const bend = (mirrorOn ? 1 : -1) * steerAngle * 4.5;
-        const seg = (x0, x1, y0, y1, col) => {
-          ctx.save();
-          ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12;
-          ctx.lineWidth = 5; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(x0, y0);
-          ctx.quadraticCurveTo((x0 + x1) / 2 + bend * 0.45, (y0 + y1) / 2, x1 + bend, y1);
-          ctx.stroke();
-          ctx.restore();
-        };
-        const y0 = h * 0.95, y1 = h * 0.78, y2 = h * 0.61, y3 = h * 0.44;
-        seg(w * 0.18, w * 0.25, y0, y1, '#ff2a55'); seg(w * 0.82, w * 0.75, y0, y1, '#ff2a55');
-        seg(w * 0.25, w * 0.31, y1, y2, '#fcee0a'); seg(w * 0.75, w * 0.69, y1, y2, '#fcee0a');
-        seg(w * 0.31, w * 0.36, y2, y3, '#00ff9d'); seg(w * 0.69, w * 0.64, y2, y3, '#00ff9d');
+        const y0 = h * 0.95, y3 = h * 0.44;
+        const bez = (t, p0, p1, p2) => (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
 
-        // Stop bar + distance ticks
+        const drawRail = (xBot, xTop) => {
+          const xMid = (xBot + xTop) / 2 + bend * 0.45;
+          const xEnd = xTop + bend;
+          const zones = [[0.0, 0.33, '#ff2a55'], [0.33, 0.67, '#fcee0a'], [0.67, 1.0, '#00ff9d']];
+          zones.forEach(([tA, tB, col]) => {
+            ctx.save();
+            ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12;
+            ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath();
+            for (let s = 0; s <= 12; s++) {
+              const t = tA + (tB - tA) * (s / 12);
+              const px = bez(t, xBot, xMid, xEnd);
+              const py = y0 + (y3 - y0) * t;
+              if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+          });
+        };
+
+        drawRail(w * 0.18, w * 0.35);
+        drawRail(w * 0.82, w * 0.65);
+
+        // Stop bar at t = 0.33 connecting left & right rails cleanly
+        const yStop = y0 + (y3 - y0) * 0.33;
+        const xlStop = bez(0.33, w * 0.18, (w * 0.18 + w * 0.35) / 2 + bend * 0.45, w * 0.35 + bend);
+        const xrStop = bez(0.33, w * 0.82, (w * 0.82 + w * 0.65) / 2 + bend * 0.45, w * 0.65 + bend);
         ctx.save();
         ctx.strokeStyle = '#ff2a55'; ctx.shadowColor = '#ff2a55'; ctx.shadowBlur = 10; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(w * 0.25 + bend * 0.25, y1); ctx.lineTo(w * 0.75 + bend * 0.25, y1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(xlStop, yStop); ctx.lineTo(xrStop, yStop); ctx.stroke();
         ctx.restore();
 
         // Centerline dashed cyber-spine
         ctx.setLineDash([8, 10]);
         ctx.strokeStyle = acc; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(w * 0.5, y0); ctx.quadraticCurveTo(w * 0.5 + bend * 0.3, (y0 + y3) / 2, w * 0.5 + bend * 0.85, y3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w * 0.5, y0); ctx.quadraticCurveTo(w * 0.5 + bend * 0.45, (y0 + y3) / 2, w * 0.5 + bend, y3); ctx.stroke();
         ctx.setLineDash([]);
       }
     }
