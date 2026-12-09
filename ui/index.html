@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CarReverseCam — Pi 3B+ Head Unit UI</title>
+  <title>2016 Mercedes Vito (W447) — Pi 3B+ Head Unit</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root { --background:#0b1120; --card:#111827; --border:#1f2937; --foreground:#f8fafc; --muted-foreground:#94a3b8; --primary:#3b82f6; --primary-foreground:#ffffff; --secondary:#1e293b; --secondary-foreground:#e2e8f0; --success:#22c55e; --warning:#f59e0b; --error:#ef4444; }
@@ -11,7 +11,7 @@
     .touch-btn { transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
     .touch-btn:active { transform: scale(0.96); }
     @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .pulse-dot { animation: pulse-dot 1.8s infinite; }
+    .pulse-dot { animation: pulse-dot 1.7s infinite; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-4">
@@ -19,24 +19,23 @@
 
     <!-- Top Automotive Status Bar -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
-        <span id="clock" class="text-lg font-bold tracking-tight tabular-nums">13:24</span>
-        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
-          Pi 3B+ · RO+RAM
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="clock" class="text-lg font-bold tracking-tight tabular-nums">13:25</span>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">
+          Vito W447 · Pi 3B+
         </span>
-        <span id="btStatusPill" class="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-[var(--success)] pulse-dot"></span>
-          <span>Car BT: A2DP</span>
-        </span>
-        <span id="gpsStatusPill" class="hidden sm:flex text-xs px-2.5 py-1 rounded-full border border-[var(--border)] items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
-          <span id="gpsPillText">Pixel 11 GPS · 12 sats</span>
+        <button id="headerBtPill" class="touch-btn text-xs px-2.5 py-1 rounded-full border border-[var(--border)] flex items-center gap-1.5">
+          <span id="btDot" class="w-2 h-2 rounded-full bg-[var(--success)] pulse-dot"></span>
+          <span id="headerBtText">MB Bluetooth (Vito)</span>
+        </button>
+        <span id="headerSourcePill" class="hidden sm:inline-flex text-xs px-2.5 py-1 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] font-medium">
+          Audio: 60GB SSD
         </span>
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="simNavPromptBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 font-medium">
-          Test Nav Prompt (BT Duck)
+        <button id="simNavPromptBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] font-medium">
+          Nav Prompt (BT Duck)
         </button>
         <button id="quickReverseBtn" class="touch-btn text-xs px-3.5 py-1.5 rounded-xl bg-[var(--error)] text-white font-bold tracking-wide flex items-center gap-1.5 shadow-sm">
           <span>R</span>
@@ -45,243 +44,281 @@
       </div>
     </header>
 
-    <!-- Main Cockpit Frame: Left Touch Dock + Active View -->
-    <div class="grid grid-cols-1 md:grid-cols-[84px_1fr] gap-3">
+    <!-- Main Cockpit: Touch Dock + Active View -->
+    <div class="grid grid-cols-1 md:grid-cols-[88px_1fr] gap-3">
 
-      <!-- Left Automotive Touch Dock (Horizontal on mobile, Vertical on md+) -->
+      <!-- Automotive Touch Dock -->
       <nav class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 flex md:flex-col justify-between gap-1.5 overflow-x-auto">
         <div class="flex md:flex-col gap-1.5">
-          <button data-tab="home" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px]">
+          <button data-tab="home" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
             <span>Home</span>
           </button>
-          <button data-tab="nav" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 19-7-4-7 4 7-19z"/></svg>
-            <span>Nav</span>
-          </button>
-          <button data-tab="music" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px]">
+          <button data-tab="audio" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>BT Audio</span>
+            <span>Player</span>
           </button>
-          <button data-tab="camera" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px]">
+          <button data-tab="obd" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 109 9h-2a7 7 0 11-7-7V3zm0 9l4-4"/></svg>
+            <span>Vito OBD</span>
+          </button>
+          <button data-tab="camera" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px]">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M4 6h11a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
             <span>Cam</span>
           </button>
-          <button data-tab="stack" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            <span>AA / Sys</span>
+          <button data-tab="aa" class="dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l7 19-7-4-7 4 7-19z"/></svg>
+            <span>AndroidAuto</span>
           </button>
         </div>
 
-        <div class="hidden md:flex flex-col items-center gap-1 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] tabular-nums">
-          <span id="dockSpeed" class="text-base font-bold text-[var(--foreground)]">42</span>
-          <span>MPH</span>
+        <div class="hidden md:flex flex-col items-center gap-0.5 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] tabular-nums">
+          <span id="dockSpeed" class="text-lg font-bold text-[var(--foreground)]">62</span>
+          <span>KM/H</span>
         </div>
       </nav>
 
       <!-- Main Screen Area -->
       <main class="min-w-0">
 
-        <!-- Nav Audio Ducking Toast -->
+        <!-- Nav Audio Ducking Banner -->
         <div id="navToast" class="hidden mb-3 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-md">
           <div class="flex items-center gap-3">
             <span class="text-xl font-bold">↱</span>
             <div>
-              <div class="text-sm font-bold">In 400 ft, turn right onto Sunset Blvd</div>
-              <div class="text-xs opacity-90">Car BT Audio Ducking Active · Music -14 dB → Nav Voice 100%</div>
+              <div class="text-sm font-bold">In 300 m, turn right onto A40 Westway</div>
+              <div class="text-xs opacity-90">Car BT Ducking Active · 60GB SSD Music -12 dB → Google Maps Voice 100%</div>
             </div>
           </div>
-          <span class="text-xs font-mono px-2 py-1 rounded-lg bg-black/20">BT A2DP</span>
+          <span class="text-xs font-mono px-2 py-1 rounded-lg bg-black/20">MB BT A2DP</span>
         </div>
 
-        <!-- TAB 1: HOME (Split-Screen Dashboard) -->
+        <!-- TAB 1: HOME SPLIT-SCREEN -->
         <section id="tab-home" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <!-- Left: Live Map Preview -->
+          <!-- Left: Android Auto / Google Maps Quick Panel -->
           <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-lg font-bold">↱</div>
                 <div>
-                  <div class="text-sm font-bold">400 ft · Sunset Blvd</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">ETA 13:41 · 6.4 mi · Pixel 11 GPS</div>
+                  <div class="text-sm font-bold">Android Auto · Google Maps (Pixel 11)</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">FastCarPlay · Carlinkit CPC200-CCPA · 720p60 HW</div>
                 </div>
               </div>
-              <button data-goto="nav" class="goto-btn touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
-                Expand Map
+              <button id="launchAaBtn" class="touch-btn text-xs px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                Launch Fullscreen AA
               </button>
             </div>
 
             <div class="relative rounded-xl overflow-hidden border border-[var(--border)]">
-              <canvas id="homeMapCanvas" class="w-full h-56 block"></canvas>
+              <canvas id="homeMapCanvas" class="w-full h-52 block"></canvas>
               <div class="absolute bottom-2.5 left-2.5 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-xl px-3 py-1.5 text-xs flex items-center gap-3 tabular-nums">
-                <span class="font-bold text-[var(--foreground)]"><span id="homeSpeed">42</span> mph</span>
-                <span class="text-[var(--muted-foreground)]">NW 315°</span>
-                <span class="text-[var(--success)] font-medium">GPS 10Hz</span>
+                <span class="font-bold"><span id="homeObdSpeed">62</span> km/h</span>
+                <span class="text-[var(--muted-foreground)]"><span id="homeObdRpm">1750</span> RPM</span>
+                <span class="text-[var(--success)] font-medium"><span id="homeObdCoolant">88</span>°C · <span id="homeObdVolt">14.2</span>V</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Music + Quick Hardware Controls -->
+          <!-- Right: Dual-Source Audio Card (60GB SSD <-> Pixel 11) -->
           <div class="lg:col-span-5 flex flex-col gap-3">
-            <!-- Now Playing Card -->
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Now Playing · Car BT</span>
-                <span id="duckBadge" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">100% Vol</span>
+              <!-- Big 1-Tap Source Switch -->
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--secondary)]">
+                <button id="srcSsdBtn" class="touch-btn py-2 px-2 rounded-lg text-xs font-bold">
+                  60GB SSD Drive
+                </button>
+                <button id="srcPhoneBtn" class="touch-btn py-2 px-2 rounded-lg text-xs font-bold">
+                  Pixel 11 (Phone)
+                </button>
               </div>
 
-              <div class="flex items-center gap-3">
-                <div class="w-14 h-14 rounded-xl bg-[var(--primary)]/15 border border-[var(--border)] flex items-center justify-center text-2xl">♫</div>
+              <div class="flex items-center gap-3 pt-1">
+                <div class="w-14 h-14 rounded-xl bg-[var(--primary)]/15 border border-[var(--border)] flex items-center justify-center text-2xl shrink-0">♫</div>
                 <div class="min-w-0 flex-1">
-                  <div id="homeTrackTitle" class="text-base font-bold truncate">Midnight Highway</div>
-                  <div id="homeTrackArtist" class="text-xs text-[var(--muted-foreground)] truncate">Synthwave Drive · Pixel 11 (LDAC/AAC)</div>
+                  <div id="homeTrackTitle" class="text-base font-bold truncate">Midnight Autobahn (Demo)</div>
+                  <div id="homeTrackArtist" class="text-xs text-[var(--muted-foreground)] truncate">60GB SSD · Output → MB Bluetooth (Vito)</div>
                 </div>
               </div>
 
-              <!-- Progress Bar -->
-              <div class="space-y-1">
-                <div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden">
-                  <div id="homeProgressBar" class="h-full bg-[var(--primary)] rounded-full" style="width: 38%"></div>
-                </div>
-                <div class="flex justify-between text-xs text-[var(--muted-foreground)] tabular-nums">
-                  <span id="homeElapsed">1:24</span>
-                  <span id="homeDuration">3:42</span>
-                </div>
+              <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                <span id="homeEqLabel">EQ: Vito Van Acoustic</span>
+                <span id="duckBadge" class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">80% Vol</span>
               </div>
 
-              <!-- Media Controls -->
-              <div class="flex items-center justify-center gap-4 pt-1">
+              <div class="flex items-center justify-center gap-4">
                 <button id="prevTrackBtn" class="touch-btn w-11 h-11 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-base font-bold">⏮</button>
-                <button id="playPauseBtn" class="touch-btn w-14 h-14 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xl font-bold shadow">⏸</button>
+                <button id="playPauseBtn" class="touch-btn w-14 h-14 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xl font-bold shadow">▶</button>
                 <button id="nextTrackBtn" class="touch-btn w-11 h-11 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] flex items-center justify-center text-base font-bold">⏭</button>
               </div>
             </div>
 
-            <!-- Quick Actions -->
+            <!-- Quick Hardware Tiles -->
             <div class="grid grid-cols-2 gap-3">
-              <button data-goto="camera" class="goto-btn touch-btn bg-[var(--card)] border border-[var(--border)] hover:border-[var(--error)] rounded-2xl p-3.5 text-left space-y-1">
-                <div class="text-sm font-bold flex items-center justify-between">
-                  <span>Reverse Cam</span>
-                  <span class="text-xs px-2 py-0.5 rounded bg-[var(--error)]/15 text-[var(--error)] font-bold">R</span>
+              <button data-goto="audio" class="goto-btn touch-btn bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3 text-left space-y-1">
+                <div class="text-xs font-bold flex items-center justify-between">
+                  <span>60GB SSD Library</span>
+                  <span id="homeSsdMode" class="px-1.5 py-0.5 rounded bg-[var(--success)]/15 text-[var(--success)] font-mono">RO</span>
                 </div>
-                <div class="text-xs text-[var(--muted-foreground)]">Instant /dev/fb0 + guides</div>
+                <div id="homeSsdFree" class="text-xs text-[var(--muted-foreground)]">43.5 GB free · EQ &amp; BT</div>
               </button>
 
-              <button data-goto="stack" class="goto-btn touch-btn bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3.5 text-left space-y-1">
-                <div class="text-sm font-bold flex items-center justify-between">
-                  <span>Android Auto</span>
-                  <span class="text-xs px-2 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-bold">AA</span>
+              <button data-goto="obd" class="goto-btn touch-btn bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] rounded-2xl p-3 text-left space-y-1">
+                <div class="text-xs font-bold flex items-center justify-between">
+                  <span>Vito W447 OBD</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-mono">CAN</span>
                 </div>
-                <div class="text-xs text-[var(--muted-foreground)]">Pixel 11 Wireless / USB</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Gauges &amp; Fault Codes</div>
               </button>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: FULL NAVIGATION + PIXEL 11 GPS BRIDGE -->
-        <section id="tab-nav" class="tab-panel hidden space-y-3">
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <!-- TAB 2: DUAL-SOURCE SOUND PLAYER + 60GB SSD + CAR BT + 5-BAND EQ -->
+        <section id="tab-audio" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3">
+          <!-- Left: Car BT Output + 5-Band EQ + Volume Mixer -->
+          <div class="lg:col-span-6 space-y-3">
+            <!-- Car Bluetooth & Source Control -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-sm font-bold">Car Bluetooth Audio Output</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">PipeWire + BlueZ A2DP → 2016 Vito Speakers</p>
+                </div>
+                <button id="btReconnectBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--success)] text-white font-semibold">
+                  Connected
+                </button>
+              </div>
+
+              <div id="btDeviceList" class="space-y-1.5 text-xs"></div>
+
+              <!-- Dual Volume Sliders -->
+              <div class="space-y-2.5 pt-2 border-t border-[var(--border)]">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs">
+                    <span class="font-medium">Music Volume (SSD / Phone)</span>
+                    <span id="musicVolVal" class="font-mono tabular-nums">80%</span>
+                  </div>
+                  <input id="musicVolSlider" type="range" min="0" max="100" value="80" class="w-full accent-[var(--primary)]" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-xs">
+                    <span class="font-medium">Google Maps / Nav Voice Volume</span>
+                    <span id="navVolVal" class="font-mono tabular-nums">95%</span>
+                  </div>
+                  <input id="navVolSlider" type="range" min="0" max="100" value="95" class="w-full accent-[var(--primary)]" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 5-Band Graphic Equalizer -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-sm font-bold">5-Band Equalizer (Live mpv DSP)</h2>
+                <div class="flex flex-wrap gap-1">
+                  <button data-eq="vito_van" class="eq-preset-btn touch-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Vito Van</button>
+                  <button data-eq="bass_boost" class="eq-preset-btn touch-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Bass+</button>
+                  <button data-eq="voice_nav" class="eq-preset-btn touch-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Voice</button>
+                  <button data-eq="flat" class="eq-preset-btn touch-btn text-xs px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Flat</button>
+                </div>
+              </div>
+              <div id="eqSliders" class="grid grid-cols-5 gap-2 pt-1 text-center text-xs tabular-nums"></div>
+            </div>
+          </div>
+
+          <!-- Right: 60 GB SSD Music Library -->
+          <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xl font-bold">↱</div>
-                <div>
-                  <div class="text-base font-bold">Turn right onto Sunset Blvd in 400 ft</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Then continue 2.8 mi · Fastest route (light traffic)</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <label class="text-xs flex items-center gap-1.5 bg-[var(--secondary)] text-[var(--secondary-foreground)] px-3 py-1.5 rounded-xl cursor-pointer">
-                  <input id="gpsSourceToggle" type="checkbox" checked class="accent-[var(--primary)]" />
-                  <span>Pixel 11 Root GPS Bridge</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="relative rounded-xl overflow-hidden border border-[var(--border)]">
-              <canvas id="fullMapCanvas" class="w-full h-72 block"></canvas>
-              <div class="absolute top-3 right-3 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-xl p-3 text-xs space-y-1 tabular-nums">
-                <div class="font-bold text-[var(--foreground)]">GPS Telemetry</div>
-                <div class="text-[var(--muted-foreground)]">Source: <span id="gpsSourceLabel" class="text-[var(--foreground)] font-medium">Pixel 11 (gpsd/TCP)</span></div>
-                <div class="text-[var(--muted-foreground)]">Fix: <span class="text-[var(--success)] font-medium">3D RTK · 12 sats</span></div>
-                <div class="text-[var(--muted-foreground)]">Coords: <span id="gpsCoords" class="text-[var(--foreground)]">34.0928, -118.3287</span></div>
-                <div class="text-[var(--muted-foreground)]">Rate: <span class="text-[var(--foreground)]">10 Hz · 18 ms</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: BLUETOOTH AUDIO & MIXER -->
-        <section id="tab-music" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
-            <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-base font-bold">Car Bluetooth Audio Router</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">PipeWire / BlueZ A2DP Sink → Car Stereo Speakers</p>
+                <h2 class="text-sm font-bold">60 GB SSD Music Drive (/media/ssd/Music)</h2>
+                <p id="ssdStatsLine" class="text-xs text-[var(--muted-foreground)]">12.4 GB used / 55.9 GB total · Read-Only (Ignition-Cut Safe)</p>
               </div>
-              <button id="btConnectBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--success)] text-white font-semibold">
-                Connected
-              </button>
-            </div>
-
-            <!-- Device list -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--secondary)]/60 border border-[var(--border)]">
-                <div>
-                  <div class="text-sm font-semibold">Car Stereo (A2DP Sink)</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Audio Output · Music + Turn-by-Turn Nav Prompts</div>
-                </div>
-                <span class="text-xs font-mono text-[var(--success)] font-semibold">ACTIVE</span>
-              </div>
-              <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--secondary)]/30 border border-[var(--border)]">
-                <div>
-                  <div class="text-sm font-semibold">Pixel 11 (Phone Link)</div>
-                  <div class="text-xs text-[var(--muted-foreground)]">Android Auto / Root GPS + Media Source</div>
-                </div>
-                <span class="text-xs font-mono text-[var(--primary)] font-semibold">PAIRED</span>
+              <div class="flex items-center gap-1.5">
+                <button id="rescanSsdBtn" class="touch-btn text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Rescan</button>
+                <button id="toggleSsdRwBtn" class="touch-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] font-medium">Unlock RW</button>
               </div>
             </div>
 
-            <!-- Dual Channel Mixer -->
-            <div class="space-y-3 pt-2 border-t border-[var(--border)]">
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <span class="font-medium">Music Volume</span>
-                  <span id="musicVolVal" class="font-mono tabular-nums">80%</span>
-                </div>
-                <input id="musicVolSlider" type="range" min="0" max="100" value="80" class="w-full accent-[var(--primary)]" />
-              </div>
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs">
-                  <span class="font-medium">Navigation Voice Prompt Volume</span>
-                  <span id="navVolVal" class="font-mono tabular-nums">95%</span>
-                </div>
-                <input id="navVolSlider" type="range" min="0" max="100" value="95" class="w-full accent-[var(--primary)]" />
-              </div>
+            <!-- SSD Usage Bar -->
+            <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="ssdBar" class="h-full bg-[var(--primary)] rounded-full" style="width: 22%"></div>
             </div>
-          </div>
 
-          <!-- Playlist -->
-          <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
-            <h2 class="text-base font-bold">Up Next</h2>
-            <div id="playlistContainer" class="space-y-2"></div>
+            <div class="flex items-center gap-2">
+              <input id="trackFilter" type="text" placeholder="Filter songs, folders, FLAC/MP3..." class="flex-1 text-xs px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] outline-none" />
+              <button id="shuffleBtn" class="touch-btn text-xs px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Shuffle: OFF</button>
+            </div>
+
+            <div id="playlistContainer" class="space-y-1.5 max-h-72 overflow-y-auto pr-1"></div>
           </div>
         </section>
 
-        <!-- TAB 4: FULLSCREEN REVERSE CAMERA -->
+        <!-- TAB 3: 2016 MERCEDES VITO W447 OBD-II TELEMETRY -->
+        <section id="tab-obd" class="tab-panel hidden space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">2016 Mercedes-Benz Vito (W447) — Live OBD-II</h2>
+              <p id="obdPortLine" class="text-xs text-[var(--muted-foreground)]">Adapter: Vgate vLinker FS USB / iCar Pro BT (ISO 15765-4 CAN)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="readDtcBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Scan Fault Codes</button>
+              <button id="clearDtcBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl border border-[var(--error)] text-[var(--error)] font-semibold">Clear DTCs</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 tabular-nums">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Speed</div>
+              <div class="text-2xl font-bold mt-1"><span id="obdSpeed">62</span> <span class="text-xs font-normal">km/h</span></div>
+              <div class="text-xs text-[var(--muted-foreground)]"><span id="obdMph">38.5</span> mph</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Engine RPM</div>
+              <div id="obdRpm" class="text-2xl font-bold mt-1">1750</div>
+              <div class="text-xs text-[var(--muted-foreground)]">CDI Diesel</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Coolant Temp</div>
+              <div class="text-2xl font-bold mt-1"><span id="obdCoolant">88.5</span>°C</div>
+              <div class="text-xs text-[var(--success)]">Normal</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Battery / Alt</div>
+              <div class="text-2xl font-bold mt-1"><span id="obdVolt">14.2</span>V</div>
+              <div class="text-xs text-[var(--success)]">Charging OK</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Engine Load</div>
+              <div class="text-2xl font-bold mt-1"><span id="obdLoad">32</span>%</div>
+              <div class="text-xs text-[var(--muted-foreground)]"><span id="obdBoost">128</span> kPa MAP</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">Fuel Level</div>
+              <div class="text-2xl font-bold mt-1"><span id="obdFuel">76</span>%</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Tank Est.</div>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Diagnostic Trouble Codes (DTC)</div>
+            <div id="dtcList" class="text-xs text-[var(--success)] font-medium">No active fault codes detected on Vito W447.</div>
+          </div>
+        </section>
+
+        <!-- TAB 4: INSTANT REVERSE CAMERA -->
         <section id="tab-camera" class="tab-panel hidden space-y-3">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 space-y-3">
             <div class="relative rounded-xl overflow-hidden border border-[var(--border)]">
               <canvas id="camCanvas" class="w-full h-80 sm:h-96 block"></canvas>
-              <div class="absolute top-3 left-3 bg-black/70 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
+              <div class="absolute top-3 left-3 bg-black/75 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-dot"></span>
-                <span>REVERSE · /dev/video0 (MIRRORED)</span>
+                <span>REVERSE · /dev/fb0 (carcam native)</span>
               </div>
-              <div id="radarBadge" class="absolute top-3 right-3 bg-black/70 text-white text-xs font-mono px-3 py-1.5 rounded-lg">
-                CLEAR · 1.8m
+              <div class="absolute top-3 right-3 bg-black/75 text-white text-xs font-mono px-3 py-1.5 rounded-lg">
+                MIRRORED · GUIDES ON
               </div>
             </div>
 
-            <!-- Live Camera Controls -->
             <div class="flex flex-wrap items-center justify-between gap-3 px-1">
               <label class="flex items-center gap-2 text-xs flex-1 min-w-[200px]">
                 <span class="text-[var(--muted-foreground)] whitespace-nowrap">Steering Angle:</span>
@@ -292,55 +329,40 @@
               <div class="flex items-center gap-2">
                 <button id="toggleMirrorBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Mirror: ON</button>
                 <button id="toggleGuidesBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Guides: ON</button>
-                <button data-goto="home" class="goto-btn touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">Exit Reverse</button>
+                <button id="hwCamBtn" class="touch-btn text-xs px-3 py-1.5 rounded-xl bg-[var(--error)] text-white font-semibold">Launch /dev/fb0 Cam</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 5: ANDROID AUTO & OPEN-SOURCE STEPPING STONES -->
-        <section id="tab-stack" class="tab-panel hidden space-y-3">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">RECOMMENDED</span>
-                <span class="text-xs text-[var(--muted-foreground)]">~$35 Dongle</span>
+        <!-- TAB 5: FASTCARPLAY ANDROID AUTO / CARPLAY -->
+        <section id="tab-aa" class="tab-panel hidden space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold">FastCarPlay — Wireless Android Auto &amp; CarPlay</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Projects Pixel 11 Google Maps, Waze, Calls &amp; 5G Internet via Carlinkit CPC200-CCPA</p>
               </div>
-              <h3 class="text-sm font-bold">FastCarPlay / react-carplay + Carlinkit</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Offloads wireless Android Auto &amp; CarPlay to a Carlinkit CPC200-CCPA USB dongle. Pi 3B+ decodes H.264 smoothly with low CPU, native Pixel 11 GPS/Maps/Music, and instant GPIO/touch reverse-cam override.
-              </p>
+              <div class="flex items-center gap-2">
+                <button id="aaNightBtn" class="touch-btn text-xs px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">Night Mode: ON</button>
+                <button id="aaStartStopBtn" class="touch-btn text-xs px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">Start Android Auto</button>
+              </div>
             </div>
 
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">$0 HARDWARE</span>
-                <span class="text-xs text-[var(--muted-foreground)]">Pure Software</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)]/50 border border-[var(--border)] space-y-1">
+                <div class="font-bold">Video Pipeline</div>
+                <div class="text-[var(--muted-foreground)]">1280×720 @ 60fps HW H.264 decode (SDL2 + FFmpeg). Smooth on Pi 3B+.</div>
               </div>
-              <h3 class="text-sm font-bold">mrmees/openauto-prodigy</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Modern open-source successor to discontinued OpenAuto Pro (Qt6 + QML + wireless Android Auto). Works with modern Pixels where old Crankshaft-NG breaks, with plugin slots for our reverse cam.
-              </p>
-            </div>
-
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">CUSTOM UI</span>
-                <span class="text-xs text-[var(--muted-foreground)]">This Repo</span>
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)]/50 border border-[var(--border)] space-y-1">
+                <div class="font-bold">Audio &amp; Nav Ducking</div>
+                <div class="text-[var(--muted-foreground)]">PipeWire multichannel → MB Bluetooth (Vito). Auto-fades music to 25% on nav voice.</div>
               </div>
-              <h3 class="text-sm font-bold">CarReverseCam Kiosk + Pixel Root GPS</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Runs this exact UI in fullscreen Chromium kiosk + PipeWire Car BT A2DP + root Termux/ADB GPS feed to <code class="font-mono">gpsd</code> + our zero-latency <code class="font-mono">carcam</code> overlay.
-              </p>
+              <div class="p-3.5 rounded-xl bg-[var(--secondary)]/50 border border-[var(--border)] space-y-1">
+                <div class="font-bold">60 GB SSD + RAM Overlay</div>
+                <div class="text-[var(--muted-foreground)]">14 GB Read-Only OS + 128 MB RAM tmpfs + ~46 GB CARCAM_MEDIA music library.</div>
+              </div>
             </div>
-          </div>
-
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="space-y-0.5">
-              <div class="font-bold text-sm">Hardware Target: Raspberry Pi 3 Model B+ (1.4 GHz Quad-Core, 1 GB RAM)</div>
-              <div class="text-[var(--muted-foreground)]">SD Boot/Provisioner → USB SSD (CARCAM_ROOT) → Read-Only Root + 128 MB RAM overlayfs</div>
-            </div>
-            <span class="px-3 py-1.5 rounded-xl bg-[var(--success)]/15 text-[var(--success)] font-semibold">Power-Cut Proof</span>
           </div>
         </section>
 
@@ -349,204 +371,315 @@
   </div>
 
   <script>
-    // --- State ---
-    const tracks = [
-      { title: "Midnight Highway", artist: "Synthwave Drive · Pixel 11", duration: "3:42", pct: 38 },
-      { title: "Neon Coastline", artist: "Nightcall Radio · Pixel 11", duration: "4:15", pct: 12 },
-      { title: "Turbo Horizon", artist: "Outrun FM · Pixel 11", duration: "3:19", pct: 64 },
-      { title: "Rain on the Windshield", artist: "Lo-Fi Cruiser · Pixel 11", duration: "2:58", pct: 5 }
-    ];
-    let currentTrack = 0;
-    let isPlaying = true;
-    let activeTab = 'home';
-    let mirrorOn = true;
-    let guidesOn = true;
-    let steerAngle = 0;
-    let frame = 0;
-    let btConnected = true;
+    const EQ_LABELS = ['60Hz', '230Hz', '910Hz', '3.6kHz', '14kHz'];
+    const EQ_PRESETS = {
+      vito_van: [4, 2, -1, 3, 4],
+      bass_boost: [6, 3, 0, 1, 2],
+      voice_nav: [-3, -1, 4, 4, 1],
+      flat: [0, 0, 0, 0, 0]
+    };
 
-    // --- Clock ---
+    // Works live with headunit/server.py on Pi OR standalone in browser preview
+    let apiLive = false;
+    let state = {
+      reverse_active: false,
+      night_mode: true,
+      android_auto: { running: false, binary_ready: false },
+      audio: {
+        source: 'ssd',
+        playing: true,
+        shuffle: false,
+        music_volume: 80,
+        nav_volume: 95,
+        ducked: false,
+        eq_preset: 'vito_van',
+        eq_bands: [4, 2, -1, 3, 4],
+        current_index: 0,
+        tracks: [
+          { id: 0, title: 'Midnight Autobahn (Demo)', artist: '60GB SSD · Lossless Drive', ext: 'FLAC' },
+          { id: 1, title: 'Neon Coastline (Demo)', artist: '60GB SSD · Nightcall FM', ext: 'MP3' },
+          { id: 2, title: 'Vito Night Cruiser (Demo)', artist: '60GB SSD · Offline Library', ext: 'FLAC' },
+          { id: 3, title: 'Rain on the Windshield (Demo)', artist: '60GB SSD · Lo-Fi Van', ext: 'OGG' }
+        ],
+        ssd: { total_gb: 55.9, used_gb: 12.4, free_gb: 43.5, mount_mode: 'ro', track_count: 4 },
+        bluetooth: {
+          car_name: 'MB Bluetooth (2016 Vito)',
+          car_connected: true,
+          phone_name: 'Pixel 11',
+          phone_connected: true,
+          devices: [
+            { mac: '00:1A:7D:DA:71:13', name: 'MB Bluetooth (2016 Vito)', connected: true, role: 'car_sink' },
+            { mac: 'A4:5E:60:C1:88:2B', name: 'Pixel 11', connected: true, role: 'phone' }
+          ]
+        }
+      },
+      obd: { speed_kmh: 62, speed_mph: 38.5, rpm: 1750, coolant_c: 88.5, battery_v: 14.2, engine_load: 32, intake_kpa: 128, fuel_level: 76, dtcs: [], port: 'SIM (Vgate vLinker FS / iCar Pro)' }
+    };
+
+    let activeTab = 'home', mirrorOn = true, guidesOn = true, steerAngle = 0, frame = 0;
+
+    async function apiPost(url, payload = {}) {
+      if (!apiLive) return false;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          state = await res.json();
+          renderAll();
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    async function pollBackend() {
+      try {
+        const res = await fetch('/api/state', { cache: 'no-store' });
+        if (res.ok) {
+          apiLive = true;
+          state = await res.json();
+          renderAll();
+        }
+      } catch (_) {
+        apiLive = false;
+      }
+    }
+
     function updateClock() {
-      const now = new Date();
       document.getElementById('clock').textContent =
-        now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+        new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
     }
     updateClock();
     setInterval(updateClock, 15000);
 
-    // --- Tabs ---
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('tab-' + tab).classList.remove('hidden');
       document.querySelectorAll('.dock-btn').forEach(b => {
-        const active = b.dataset.tab === tab;
-        b.className = 'dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[64px] ' +
-          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]');
+        const on = b.dataset.tab === tab;
+        b.className = 'dock-btn touch-btn flex flex-col items-center justify-center gap-1 px-3 py-2.5 md:px-2 md:py-3 rounded-xl text-xs font-semibold min-w-[68px] ' +
+          (on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:bg-[var(--secondary)]');
       });
     }
     document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     document.querySelectorAll('.goto-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
-    document.getElementById('quickReverseBtn').addEventListener('click', () => {
-      switchTab(activeTab === 'camera' ? 'home' : 'camera');
-    });
-    window.addEventListener('keydown', e => {
-      if (e.key === 'r' || e.key === 'R') switchTab(activeTab === 'camera' ? 'home' : 'camera');
-    });
-    switchTab('home');
+    document.getElementById('quickReverseBtn').addEventListener('click', () => switchTab(activeTab === 'camera' ? 'home' : 'camera'));
 
-    // --- Music & Playlist ---
-    function renderTrack() {
-      const t = tracks[currentTrack];
-      document.getElementById('homeTrackTitle').textContent = t.title;
-      document.getElementById('homeTrackArtist').textContent = t.artist;
-      document.getElementById('homeDuration').textContent = t.duration;
-      document.getElementById('homeProgressBar').style.width = t.pct + '%';
-      document.getElementById('playPauseBtn').textContent = isPlaying ? '⏸' : '▶';
+    function renderAll() {
+      const a = state.audio;
+      const o = state.obd;
+      const bt = a.bluetooth;
+      const isSsd = a.source === 'ssd';
 
-      const pl = document.getElementById('playlistContainer');
-      pl.innerHTML = tracks.map((tr, i) => `
-        <button data-idx="${i}" class="pl-item touch-btn w-full text-left p-3 rounded-xl border ${i === currentTrack ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--border)] bg-[var(--secondary)]/30'} flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-sm font-semibold truncate">${tr.title}</div>
-            <div class="text-xs text-[var(--muted-foreground)] truncate">${tr.artist}</div>
+      // Header pills
+      document.getElementById('headerBtText').textContent = bt.car_connected ? bt.car_name : 'Car BT Disconnected';
+      document.getElementById('btDot').className = 'w-2 h-2 rounded-full ' + (bt.car_connected ? 'bg-[var(--success)] pulse-dot' : 'bg-[var(--warning)]');
+      document.getElementById('headerSourcePill').textContent = isSsd ? 'Audio: 60GB SSD' : 'Audio: Pixel 11';
+
+      // Source buttons
+      document.getElementById('srcSsdBtn').className = 'touch-btn py-2 px-2 rounded-lg text-xs font-bold ' + (isSsd ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)]');
+      document.getElementById('srcPhoneBtn').className = 'touch-btn py-2 px-2 rounded-lg text-xs font-bold ' + (!isSsd ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)]');
+
+      // Now playing
+      const cur = a.tracks[a.current_index] || { title: 'No tracks on SSD', artist: '/media/ssd/Music' };
+      document.getElementById('homeTrackTitle').textContent = isSsd ? cur.title : 'Pixel 11 Audio Stream';
+      document.getElementById('homeTrackArtist').textContent = isSsd ? `${cur.artist} → ${bt.car_name}` : `Phone Music & Google Maps → ${bt.car_name}`;
+      document.getElementById('playPauseBtn').textContent = a.playing ? '⏸' : '▶';
+      document.getElementById('duckBadge').textContent = a.ducked ? 'Ducked -12dB' : `${a.music_volume}% Vol`;
+      document.getElementById('homeEqLabel').textContent = `EQ: ${a.eq_preset.replace('_', ' ')}`;
+
+      // SSD stats
+      const ssd = a.ssd;
+      const pct = ssd.total_gb > 0 ? Math.min(100, Math.round((ssd.used_gb / ssd.total_gb) * 100)) : 0;
+      document.getElementById('ssdBar').style.width = pct + '%';
+      document.getElementById('ssdStatsLine').textContent = `${ssd.used_gb} GB used / ${ssd.total_gb} GB total · ${ssd.mount_mode.toUpperCase()} (${ssd.mount_mode === 'ro' ? 'Ignition-Cut Safe' : 'Write Mode'})`;
+      document.getElementById('homeSsdMode').textContent = ssd.mount_mode.toUpperCase();
+      document.getElementById('homeSsdFree').textContent = `${ssd.free_gb} GB free · ${ssd.track_count} tracks`;
+      document.getElementById('toggleSsdRwBtn').textContent = ssd.mount_mode === 'rw' ? 'Lock RO' : 'Unlock RW';
+      document.getElementById('shuffleBtn').textContent = 'Shuffle: ' + (a.shuffle ? 'ON' : 'OFF');
+
+      // BT list
+      document.getElementById('btReconnectBtn').textContent = bt.car_connected ? 'Connected' : 'Connect Vito BT';
+      document.getElementById('btReconnectBtn').className = 'touch-btn text-xs px-3 py-1.5 rounded-xl font-semibold text-white ' + (bt.car_connected ? 'bg-[var(--success)]' : 'bg-[var(--warning)]');
+      document.getElementById('btDeviceList').innerHTML = bt.devices.map(d => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-[var(--secondary)]/50 border border-[var(--border)]">
+          <div>
+            <div class="font-semibold">${d.name}</div>
+            <div class="text-[var(--muted-foreground)] font-mono">${d.mac} · ${d.role === 'car_sink' ? 'Car Speakers (A2DP Sink)' : 'Phone Source'}</div>
           </div>
-          <span class="text-xs font-mono text-[var(--muted-foreground)]">${tr.duration}</span>
-        </button>
+          <span class="font-mono font-semibold ${d.connected ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.connected ? 'ACTIVE' : 'PAIRED'}</span>
+        </div>
       `).join('');
-      pl.querySelectorAll('.pl-item').forEach(el => {
-        el.addEventListener('click', () => {
-          currentTrack = Number(el.dataset.idx);
-          isPlaying = true;
-          renderTrack();
+
+      // Volume sliders
+      document.getElementById('musicVolSlider').value = a.music_volume;
+      document.getElementById('musicVolVal').textContent = a.music_volume + '%';
+      document.getElementById('navVolSlider').value = a.nav_volume;
+      document.getElementById('navVolVal').textContent = a.nav_volume + '%';
+
+      // EQ
+      document.querySelectorAll('.eq-preset-btn').forEach(b => {
+        const active = b.dataset.eq === a.eq_preset;
+        b.className = 'eq-preset-btn touch-btn text-xs px-2.5 py-1 rounded-lg font-medium ' +
+          (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]');
+      });
+      document.getElementById('eqSliders').innerHTML = a.eq_bands.map((val, i) => `
+        <div class="bg-[var(--secondary)]/40 rounded-xl p-2 flex flex-col items-center gap-1">
+          <span class="font-mono font-semibold">${val > 0 ? '+' : ''}${val}dB</span>
+          <input data-band="${i}" type="range" min="-12" max="12" value="${val}" class="eq-band-slider w-full accent-[var(--primary)]" />
+          <span class="text-[var(--muted-foreground)]">${EQ_LABELS[i]}</span>
+        </div>
+      `).join('');
+      document.querySelectorAll('.eq-band-slider').forEach(el => {
+        el.addEventListener('change', () => {
+          const bands = [...state.audio.eq_bands];
+          bands[Number(el.dataset.band)] = Number(el.value);
+          state.audio.eq_bands = bands;
+          state.audio.eq_preset = 'custom';
+          apiPost('/api/audio/eq', { bands });
+          renderAll();
         });
       });
-    }
-    document.getElementById('playPauseBtn').addEventListener('click', () => { isPlaying = !isPlaying; renderTrack(); });
-    document.getElementById('prevTrackBtn').addEventListener('click', () => { currentTrack = (currentTrack + tracks.length - 1) % tracks.length; renderTrack(); });
-    document.getElementById('nextTrackBtn').addEventListener('click', () => { currentTrack = (currentTrack + 1) % tracks.length; renderTrack(); });
-    renderTrack();
 
-    // --- Bluetooth & Nav Audio Ducking ---
-    document.getElementById('simNavPromptBtn').addEventListener('click', () => {
-      const toast = document.getElementById('navToast');
-      const badge = document.getElementById('duckBadge');
-      toast.classList.remove('hidden');
-      badge.textContent = 'Ducked -14dB';
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        badge.textContent = document.getElementById('musicVolSlider').value + '% Vol';
-      }, 3200);
+      // Playlist
+      const q = (document.getElementById('trackFilter').value || '').toLowerCase();
+      const filtered = a.tracks.filter(t => (t.title + ' ' + t.artist).toLowerCase().includes(q));
+      document.getElementById('playlistContainer').innerHTML = filtered.map(tr => `
+        <button data-idx="${tr.id}" class="pl-item touch-btn w-full text-left p-2.5 rounded-xl border ${tr.id === a.current_index && isSsd ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--border)] bg-[var(--secondary)]/30'} flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold truncate">${tr.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] truncate">${tr.artist}</div>
+          </div>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] shrink-0">${tr.ext}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('.pl-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const idx = Number(el.dataset.idx);
+          state.audio.source = 'ssd';
+          state.audio.current_index = idx;
+          state.audio.playing = true;
+          apiPost('/api/audio/play', { index: idx });
+          renderAll();
+        });
+      });
+
+      // OBD
+      document.getElementById('dockSpeed').textContent = Math.round(o.speed_kmh);
+      document.getElementById('homeObdSpeed').textContent = Math.round(o.speed_kmh);
+      document.getElementById('homeObdRpm').textContent = o.rpm;
+      document.getElementById('homeObdCoolant').textContent = Math.round(o.coolant_c);
+      document.getElementById('homeObdVolt').textContent = o.battery_v;
+      document.getElementById('obdSpeed').textContent = Math.round(o.speed_kmh);
+      document.getElementById('obdMph').textContent = o.speed_mph;
+      document.getElementById('obdRpm').textContent = o.rpm;
+      document.getElementById('obdCoolant').textContent = o.coolant_c;
+      document.getElementById('obdVolt').textContent = o.battery_v;
+      document.getElementById('obdLoad').textContent = Math.round(o.engine_load);
+      document.getElementById('obdBoost').textContent = Math.round(o.intake_kpa);
+      document.getElementById('obdFuel').textContent = Math.round(o.fuel_level);
+      document.getElementById('obdPortLine').textContent = `Adapter: ${o.port}`;
+      document.getElementById('dtcList').textContent = (o.dtcs && o.dtcs.length)
+        ? o.dtcs.map(d => `${d.code}: ${d.desc}`).join(' · ')
+        : 'No active fault codes detected on Vito W447.';
+
+      // AA & Night Mode
+      document.getElementById('aaStartStopBtn').textContent = state.android_auto.running ? 'Stop Android Auto' : 'Start Android Auto';
+      document.getElementById('aaNightBtn').textContent = 'Night Mode: ' + (state.night_mode ? 'ON' : 'OFF');
+    }
+
+    // Bind Controls
+    document.getElementById('srcSsdBtn').addEventListener('click', () => { state.audio.source = 'ssd'; apiPost('/api/audio/source', { source: 'ssd' }); renderAll(); });
+    document.getElementById('srcPhoneBtn').addEventListener('click', () => { state.audio.source = 'phone'; apiPost('/api/audio/source', { source: 'phone' }); renderAll(); });
+    document.getElementById('playPauseBtn').addEventListener('click', () => { state.audio.playing = !state.audio.playing; apiPost('/api/audio/play', {}); renderAll(); });
+    document.getElementById('nextTrackBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + 1) % state.audio.tracks.length; apiPost('/api/audio/next', {}); renderAll(); });
+    document.getElementById('prevTrackBtn').addEventListener('click', () => { state.audio.current_index = (state.audio.current_index + state.audio.tracks.length - 1) % state.audio.tracks.length; apiPost('/api/audio/prev', {}); renderAll(); });
+    document.getElementById('trackFilter').addEventListener('input', renderAll);
+    document.getElementById('shuffleBtn').addEventListener('click', () => { state.audio.shuffle = !state.audio.shuffle; apiPost('/api/audio/shuffle', { shuffle: state.audio.shuffle }); renderAll(); });
+    document.getElementById('rescanSsdBtn').addEventListener('click', () => fetch('/api/audio/rescan').then(() => pollBackend()).catch(() => {}));
+    document.getElementById('toggleSsdRwBtn').addEventListener('click', () => {
+      const nextRw = state.audio.ssd.mount_mode !== 'rw';
+      state.audio.ssd.mount_mode = nextRw ? 'rw' : 'ro';
+      apiPost('/api/ssd/mode', { rw: nextRw });
+      renderAll();
     });
     document.getElementById('musicVolSlider').addEventListener('input', e => {
-      document.getElementById('musicVolVal').textContent = e.target.value + '%';
-      document.getElementById('duckBadge').textContent = e.target.value + '% Vol';
+      state.audio.music_volume = Number(e.target.value);
+      document.getElementById('musicVolVal').textContent = state.audio.music_volume + '%';
+      apiPost('/api/audio/volume', { music: state.audio.music_volume });
     });
     document.getElementById('navVolSlider').addEventListener('input', e => {
-      document.getElementById('navVolVal').textContent = e.target.value + '%';
+      state.audio.nav_volume = Number(e.target.value);
+      document.getElementById('navVolVal').textContent = state.audio.nav_volume + '%';
+      apiPost('/api/audio/volume', { nav: state.audio.nav_volume });
     });
-    document.getElementById('btConnectBtn').addEventListener('click', e => {
-      btConnected = !btConnected;
-      e.target.textContent = btConnected ? 'Connected' : 'Reconnect BT';
-      e.target.className = 'touch-btn text-xs px-3 py-1.5 rounded-xl font-semibold text-white ' + (btConnected ? 'bg-[var(--success)]' : 'bg-[var(--warning)]');
-      document.getElementById('btStatusPill').innerHTML = btConnected
-        ? '<span class="w-2 h-2 rounded-full bg-[var(--success)] pulse-dot"></span><span>Car BT: A2DP</span>'
-        : '<span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span><span>Car BT: Off</span>';
+    document.querySelectorAll('.eq-preset-btn').forEach(b => b.addEventListener('click', () => {
+      const p = b.dataset.eq;
+      state.audio.eq_preset = p;
+      state.audio.eq_bands = [...EQ_PRESETS[p]];
+      apiPost('/api/audio/eq', { preset: p });
+      renderAll();
+    }));
+    const reconnectBt = () => { state.audio.bluetooth.car_connected = !state.audio.bluetooth.car_connected; apiPost('/api/bt/connect', {}); renderAll(); };
+    document.getElementById('btReconnectBtn').addEventListener('click', reconnectBt);
+    document.getElementById('headerBtPill').addEventListener('click', reconnectBt);
+    document.getElementById('simNavPromptBtn').addEventListener('click', () => {
+      const toast = document.getElementById('navToast');
+      toast.classList.remove('hidden');
+      state.audio.ducked = true;
+      apiPost('/api/audio/duck', { duration: 3.2 });
+      renderAll();
+      setTimeout(() => { toast.classList.add('hidden'); state.audio.ducked = false; renderAll(); }, 3200);
     });
-    document.getElementById('gpsSourceToggle').addEventListener('change', e => {
-      const rootGps = e.target.checked;
-      document.getElementById('gpsSourceLabel').textContent = rootGps ? 'Pixel 11 (gpsd/TCP)' : 'Android Auto Native';
-      document.getElementById('gpsPillText').textContent = rootGps ? 'Pixel 11 GPS · 12 sats' : 'AA GPS · Active';
-    });
+    document.getElementById('launchAaBtn').addEventListener('click', () => { state.android_auto.running = true; apiPost('/api/android-auto', { active: true }); switchTab('aa'); renderAll(); });
+    document.getElementById('aaStartStopBtn').addEventListener('click', () => { state.android_auto.running = !state.android_auto.running; apiPost('/api/android-auto', { active: state.android_auto.running }); renderAll(); });
+    document.getElementById('aaNightBtn').addEventListener('click', () => { state.night_mode = !state.night_mode; apiPost('/api/night-mode', { night: state.night_mode }); renderAll(); });
+    document.getElementById('hwCamBtn').addEventListener('click', () => { state.reverse_active = !state.reverse_active; apiPost('/api/camera', { active: state.reverse_active }); });
+    document.getElementById('clearDtcBtn').addEventListener('click', () => { state.obd.dtcs = []; apiPost('/api/obd/clear-dtcs', {}); renderAll(); });
+    document.getElementById('readDtcBtn').addEventListener('click', () => fetch('/api/obd/dtcs').then(() => pollBackend()).catch(() => {}));
+    document.getElementById('steerSlider').addEventListener('input', e => { steerAngle = Number(e.target.value); document.getElementById('steerVal').textContent = (steerAngle > 0 ? '+' : '') + steerAngle + '°'; });
+    document.getElementById('toggleMirrorBtn').addEventListener('click', e => { mirrorOn = !mirrorOn; e.target.textContent = 'Mirror: ' + (mirrorOn ? 'ON' : 'OFF'); });
+    document.getElementById('toggleGuidesBtn').addEventListener('click', e => { guidesOn = !guidesOn; e.target.textContent = 'Guides: ' + (guidesOn ? 'ON' : 'OFF'); });
 
-    // --- Reverse Cam Controls ---
-    document.getElementById('steerSlider').addEventListener('input', e => {
-      steerAngle = Number(e.target.value);
-      document.getElementById('steerVal').textContent = (steerAngle > 0 ? '+' : '') + steerAngle + '°';
-    });
-    document.getElementById('toggleMirrorBtn').addEventListener('click', e => {
-      mirrorOn = !mirrorOn;
-      e.target.textContent = 'Mirror: ' + (mirrorOn ? 'ON' : 'OFF');
-    });
-    document.getElementById('toggleGuidesBtn').addEventListener('click', e => {
-      guidesOn = !guidesOn;
-      e.target.textContent = 'Guides: ' + (guidesOn ? 'ON' : 'OFF');
-    });
-
-    // --- Theme-aware Canvas Rendering ---
-    function getThemeColors() {
-      const isLight = document.documentElement.classList.contains('light');
-      return {
-        mapBg: isLight ? '#e8eef5' : '#0f172a',
-        road: isLight ? '#cbd5e1' : '#1e293b',
-        route: '#3b82f6',
-        grid: isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.05)'
-      };
-    }
-
-    function drawMap(canvasId) {
-      const c = document.getElementById(canvasId);
+    // Canvas Map & Camera rendering
+    function drawMap() {
+      const c = document.getElementById('homeMapCanvas');
       if (!c || c.offsetParent === null) return;
       const dpr = window.devicePixelRatio || 1;
       const w = c.clientWidth, h = c.clientHeight;
       if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
       const ctx = c.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const tc = getThemeColors();
-
-      ctx.fillStyle = tc.mapBg;
+      const isLight = document.documentElement.classList.contains('light');
+      ctx.fillStyle = isLight ? '#e8eef5' : '#0f172a';
       ctx.fillRect(0, 0, w, h);
 
-      // Scrolling city grid
-      const offset = (frame * 1.4) % 48;
-      ctx.strokeStyle = tc.grid;
+      const off = (frame * 1.2) % 44;
+      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.05)';
       ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = offset; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      for (let x = 0; x < w; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = off; y < h; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-      // Cross street
-      ctx.strokeStyle = tc.road;
-      ctx.lineWidth = 18;
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.32 + offset * 0.4);
-      ctx.lineTo(w, h * 0.32 + offset * 0.4);
-      ctx.stroke();
+      const turnY = h * 0.36 + off * 0.35;
+      ctx.strokeStyle = isLight ? '#cbd5e1' : '#1e293b';
+      ctx.lineWidth = 22;
+      ctx.beginPath(); ctx.moveTo(w * 0.44, h); ctx.lineTo(w * 0.44, turnY); ctx.lineTo(w, turnY); ctx.stroke();
 
-      // Main road + active route
-      ctx.strokeStyle = tc.road;
-      ctx.lineWidth = 24;
-      ctx.beginPath();
-      ctx.moveTo(w * 0.45, h);
-      ctx.lineTo(w * 0.45, h * 0.32 + offset * 0.4);
-      ctx.lineTo(w, h * 0.32 + offset * 0.4);
-      ctx.stroke();
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(w * 0.44, h * 0.80); ctx.lineTo(w * 0.44, turnY); ctx.lineTo(w * 0.92, turnY); ctx.stroke();
 
-      ctx.strokeStyle = tc.route;
-      ctx.lineWidth = 8;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.45, h * 0.78);
-      ctx.lineTo(w * 0.45, h * 0.32 + offset * 0.4);
-      ctx.lineTo(w * 0.92, h * 0.32 + offset * 0.4);
-      ctx.stroke();
-
-      // Car navigation chevron
-      const cx = w * 0.45, cy = h * 0.74;
+      const cx = w * 0.44, cy = h * 0.74;
       ctx.fillStyle = '#2563eb';
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - 14);
-      ctx.lineTo(cx + 11, cy + 10);
-      ctx.lineTo(cx, cy + 4);
-      ctx.lineTo(cx - 11, cy + 10);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy - 13); ctx.lineTo(cx + 10, cy + 9); ctx.lineTo(cx, cy + 4); ctx.lineTo(cx - 10, cy + 9); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
     }
 
-    function drawCamera() {
+    function drawCam() {
       const c = document.getElementById('camCanvas');
       if (!c || c.offsetParent === null) return;
       const dpr = window.devicePixelRatio || 1;
@@ -555,72 +688,40 @@
       const ctx = c.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Sky + asphalt horizon
-      const horizon = h * 0.36;
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-      skyGrad.addColorStop(0, '#0f172a');
-      skyGrad.addColorStop(1, '#334155');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, w, horizon);
+      const hz = h * 0.36;
+      const sky = ctx.createLinearGradient(0, 0, 0, hz); sky.addColorStop(0, '#0f172a'); sky.addColorStop(1, '#334155');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, hz);
+      const road = ctx.createLinearGradient(0, hz, 0, h); road.addColorStop(0, '#27272a'); road.addColorStop(1, '#18181b');
+      ctx.fillStyle = road; ctx.fillRect(0, hz, w, h - hz);
 
-      const roadGrad = ctx.createLinearGradient(0, horizon, 0, h);
-      roadGrad.addColorStop(0, '#27272a');
-      roadGrad.addColorStop(1, '#18181b');
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, horizon, w, h - horizon);
-
-      // Subtle animated asphalt depth lines
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 8; i++) {
-        const y = horizon + (((frame * 2 + i * 32) % (h - horizon)));
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      // Dynamic curved parking guidelines based on steering angle
       if (guidesOn) {
         const bend = (mirrorOn ? 1 : -1) * steerAngle * 4.2;
-        const drawCurve = (xBot, xTop, yBot, yTop, color) => {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 5;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(xBot, yBot);
-          ctx.quadraticCurveTo((xBot + xTop) / 2 + bend * 0.45, (yBot + yTop) / 2, xTop + bend, yTop);
-          ctx.stroke();
+        const seg = (x0, x1, y0, y1, col) => {
+          ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2 + bend * 0.45, (y0 + y1) / 2, x1 + bend, y1); ctx.stroke();
         };
-
         const y0 = h * 0.96, y1 = h * 0.80, y2 = h * 0.63, y3 = h * 0.46;
-        // Left & right rails split into Red / Yellow / Green zones
-        drawCurve(w * 0.16, w * 0.23, y0, y1, '#ef4444');
-        drawCurve(w * 0.84, w * 0.77, y0, y1, '#ef4444');
-        drawCurve(w * 0.23, w * 0.29, y1, y2, '#facc15');
-        drawCurve(w * 0.77, w * 0.71, y1, y2, '#facc15');
-        drawCurve(w * 0.29, w * 0.35, y2, y3, '#22c55e');
-        drawCurve(w * 0.71, w * 0.65, y2, y3, '#22c55e');
-
-        // Horizontal stop bar (red)
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.23 + bend * 0.25, y1);
-        ctx.lineTo(w * 0.77 + bend * 0.25, y1);
-        ctx.stroke();
+        seg(w * 0.16, w * 0.23, y0, y1, '#ef4444'); seg(w * 0.84, w * 0.77, y0, y1, '#ef4444');
+        seg(w * 0.23, w * 0.29, y1, y2, '#facc15'); seg(w * 0.77, w * 0.71, y1, y2, '#facc15');
+        seg(w * 0.29, w * 0.35, y2, y3, '#22c55e'); seg(w * 0.71, w * 0.65, y2, y3, '#22c55e');
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(w * 0.23 + bend * 0.25, y1); ctx.lineTo(w * 0.77 + bend * 0.25, y1); ctx.stroke();
       }
     }
 
-    function animate() {
+    function loop() {
       frame++;
-      if (activeTab === 'home') drawMap('homeMapCanvas');
-      if (activeTab === 'nav') drawMap('fullMapCanvas');
-      if (activeTab === 'camera') drawCamera();
-      requestAnimationFrame(animate);
+      if (activeTab === 'home') drawMap();
+      if (activeTab === 'camera') drawCam();
+      requestAnimationFrame(loop);
     }
-    window.addEventListener('themechange', () => {
-      if (activeTab === 'home') drawMap('homeMapCanvas');
-      if (activeTab === 'nav') drawMap('fullMapCanvas');
-    });
-    animate();
+
+    switchTab('home');
+    renderAll();
+    pollBackend();
+    setInterval(pollBackend, 1500);
+    window.addEventListener('themechange', drawMap);
+    loop();
   </script>
 </body>
 </html>

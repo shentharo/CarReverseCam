@@ -1,0 +1,3 @@
+[submodule "third_party/FastCarPlay"]
+	path = third_party/FastCarPlay
+	url = https://github.com/niellun/FastCarPlay.git

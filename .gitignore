@@ -1,2 +1,4 @@
 carcam
 *.o
+__pycache__/
+*.pyc

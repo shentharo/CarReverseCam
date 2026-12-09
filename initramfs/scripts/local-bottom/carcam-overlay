@@ -1,9 +1,10 @@
 #!/bin/sh
 # initramfs/scripts/local-bottom/carcam-overlay
 #
-# Wraps the mounted root filesystem (${rootmnt}) in a Read-Only lower layer
-# with a RAM (tmpfs) upper layer via overlayfs, making the Pi 100% immune
-# to sudden 12V car ignition power cuts.
+# 1. Wraps mounted root (${rootmnt}) in Read-Only lower + 128 MB RAM (tmpfs) upper
+#    via overlayfs for 100% immunity to abrupt car ignition power cuts.
+# 2. If the 60 GB SSD media partition (LABEL=CARCAM_MEDIA) is present, mounts it
+#    read-only at /media/ssd (use `vito-media-rw` to remount rw while copying music).
 #
 # Pass `carcam.rw=1` in /boot/firmware/cmdline.txt to bypass overlayfs for maintenance.
 
@@ -14,32 +15,31 @@ case "$1" in
     prereqs) prereqs; exit 0 ;;
 esac
 
-# Allow maintenance bypass via kernel cmdline
 if grep -qw 'carcam.rw=1' /proc/cmdline 2>/dev/null; then
     echo "[CARCAM] carcam.rw=1 set — booting Read-Write (overlay disabled)." > /dev/console
-    exit 0
+else
+    modprobe overlay 2>/dev/null || true
+    mkdir -p /overlay/lower /overlay/rw /overlay/merged
+
+    if mount --move "${rootmnt}" /overlay/lower; then
+        mount -o remount,ro /overlay/lower 2>/dev/null || true
+        mount -t tmpfs -o size=128M,mode=0755 tmpfs /overlay/rw
+        mkdir -p /overlay/rw/upper /overlay/rw/work
+
+        if mount -t overlay overlay \
+            -o lowerdir=/overlay/lower,upperdir=/overlay/rw/upper,workdir=/overlay/rw/work \
+            "${rootmnt}"; then
+            mkdir -p "${rootmnt}/media/root-ro"
+            mount --move /overlay/lower "${rootmnt}/media/root-ro" 2>/dev/null || true
+        else
+            mount --move /overlay/lower "${rootmnt}"
+        fi
+    fi
 fi
 
-modprobe overlay 2>/dev/null || true
-
-mkdir -p /overlay/lower /overlay/rw /overlay/merged
-
-# Move real root mount to /overlay/lower and ensure it is read-only
-mount --move "${rootmnt}" /overlay/lower || exit 0
-mount -o remount,ro /overlay/lower 2>/dev/null || true
-
-# Create RAM-backed upper + work directories (capped at 128M to keep RAM free for video)
-mount -t tmpfs -o size=128M,mode=0755 tmpfs /overlay/rw
-mkdir -p /overlay/rw/upper /overlay/rw/work
-
-# Mount overlayfs at ${rootmnt}
-if mount -t overlay overlay \
-    -o lowerdir=/overlay/lower,upperdir=/overlay/rw/upper,workdir=/overlay/rw/work \
-    "${rootmnt}"; then
-    # Expose read-only underlying disk at /media/root-ro for inspection if needed
-    mkdir -p "${rootmnt}/media/root-ro"
-    mount --move /overlay/lower "${rootmnt}/media/root-ro" 2>/dev/null || true
-else
-    # Fallback: restore direct root mount if overlayfs fails
-    mount --move /overlay/lower "${rootmnt}"
+# Mount 60 GB SSD Media Partition (read-only by default for power-cut safety)
+MEDIA_PART=$(blkid -L CARCAM_MEDIA 2>/dev/null || true)
+if [ -n "$MEDIA_PART" ] && [ -b "$MEDIA_PART" ]; then
+    mkdir -p "${rootmnt}/media/ssd"
+    mount -o ro,noatime "$MEDIA_PART" "${rootmnt}/media/ssd" 2>/dev/null || true
 fi

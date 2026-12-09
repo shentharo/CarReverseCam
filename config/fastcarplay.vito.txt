@@ -1,0 +1,60 @@
+# FastCarPlay Configuration — Tuned for 2016 Mercedes Vito (W447) + Raspberry Pi 3B+
+# Uses Carlinkit CPC200-CCPA / CPC200-CCPM dongle (ID 1314:1520 or 1314:1521)
+
+# Video dimensions (1280x720 scales crisply to 1920x1080 while staying silky smooth on Pi 3B+)
+width = 1280
+height = 720
+fps = 60
+
+# Fullscreen kiosk window
+fullscreen = true
+
+# Carlinkit dongle USB IDs (decimal: 0x1314 = 4884, 0x1520 = 5408)
+vendor-id = 4884
+product-id = 5408
+
+# Wireless Android Auto & CarPlay
+autoconnect = true
+wifi-5 = true
+encryption = false
+
+# Driving side (set false for RHD UK/AU Vito, true for LHD EU/US Vito)
+left-hand-drive = true
+
+# Automatic day/night mode (0=day, 1=night, 2=auto)
+night-mode = 2
+
+# Audio routed through Pi PipeWire -> Car Bluetooth (A2DP) with multichannel nav ducking
+bluetooth-audio = false
+audio-driver = pipewire
+audio-fade = 0.25
+audio-aux-delay = 200
+audio-buffer-samples = 1024
+
+# Microphone: 3 = Phone mic (best reliability with Pixel 11), 1 = Car/USB mic
+mic-type = 3
+
+# Android Auto resolution: 2 = 720p (1280x720 — ideal for Pi 3B+ CPU/GPU)
+android-resolution = 2
+android-dpi = 140
+android-media-delay = 300
+
+# Hardware H.264 decoding tuned for Raspberry Pi 3B+
+hw-decode = true
+vsync = false
+rendering-buffer = 4
+draw-skip-events = 3
+async-usb-calls = 32
+usb-buffer-size = 2048
+video-buffer-size = 64
+audio-buffer-size = 64
+decode-low-delay = true
+decode-fast = true
+
+# Named pipe so Vito Head Unit UI / Steering Wheel / Reverse Cam can control FastCarPlay
+key-pipe-path = /tmp/fastcarplay_pipe
+
+# Custom script hooks (press '1' or send via pipe to trigger Reverse Camera)
+custom-script-1 = /usr/local/bin/vito-toggle-cam
+key-custom-script-1 = 49
+custom-script-name-1 = Reverse Camera
